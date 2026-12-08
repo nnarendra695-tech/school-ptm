@@ -17,20 +17,27 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <style>
         :root {
-            --brand-600: #6c47ff;
-            --brand-700: #5835e8;
-            --brand-50: #f4f0ff;
-            --brand-100: #e7e0ff;
-            --canvas-bg: #faf6f5;
-            --card-border: #ede6e3;
-            --slate-900: #18181b;
-            --slate-800: #27272a;
-            --slate-700: #3f3f46;
-            --slate-600: #52525b;
-            --slate-500: #71717a;
-            --slate-200: #e6e0dd;
-            --slate-100: #f4efed;
-            --slate-50: #faf7f6;
+            --sidebar-bg: #171825;
+            --sidebar-border: #25273a;
+            --pink-600: #e11d74;
+            --pink-500: #f43688;
+            --brand-600: #6c4ff6;
+            --brand-700: #5b3df5;
+            --brand-50: #f3f0ff;
+            --brand-100: #e6e0ff;
+            --blue-600: #2563eb;
+            --blue-50: #eff6ff;
+            --blue-200: #bfdbfe;
+            --canvas-bg: #fdf4f8;
+            --card-border: #f3e8ef;
+            --slate-900: #181a26;
+            --slate-800: #27293d;
+            --slate-700: #3f4259;
+            --slate-600: #575b75;
+            --slate-500: #7c809a;
+            --slate-200: #e9e2ea;
+            --slate-100: #f7f1f6;
+            --slate-50: #fcf8fb;
         }
         * {
             box-sizing: border-box;
@@ -47,14 +54,14 @@
         .soft-card {
             background: #ffffff;
             border: 1px solid var(--card-border);
-            border-radius: 24px;
-            box-shadow: 0 6px 24px -6px rgba(34, 24, 52, 0.055);
+            border-radius: 22px;
+            box-shadow: 0 8px 26px -8px rgba(24, 26, 38, 0.065);
         }
         .form-input {
             width: 100%;
             background: #ffffff;
-            border: 1.5px solid #e5dfe3;
-            border-radius: 14px;
+            border: 1.5px solid #e7dfe9;
+            border-radius: 13px;
             padding: 11px 14px;
             font-size: 14px;
             font-weight: 500;
@@ -64,7 +71,7 @@
         }
         .form-input:focus {
             border-color: var(--brand-600);
-            box-shadow: 0 0 0 3px rgba(108, 71, 255, 0.13);
+            box-shadow: 0 0 0 3px rgba(108, 79, 246, 0.14);
         }
         .form-label {
             display: block;
@@ -76,20 +83,23 @@
             margin-bottom: 6px;
         }
         .btn-primary {
-            background: linear-gradient(135deg, #7352ff 0%, #5c38eb 100%);
+            background: linear-gradient(135deg, #7456ff 0%, #5b3df5 100%);
             color: #ffffff;
             font-weight: 600;
             font-size: 14px;
             padding: 11px 18px;
-            border-radius: 14px;
+            border-radius: 13px;
             border: none;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 6px 16px -4px rgba(108, 71, 255, 0.44);
+            box-shadow: 0 6px 16px -4px rgba(108, 79, 246, 0.45);
             transition: transform 0.12s, opacity 0.15s;
+        }
+        .btn-primary:hover {
+            opacity: 0.96;
         }
         .btn-primary:active {
             transform: scale(0.98);
@@ -100,8 +110,8 @@
             font-weight: 600;
             font-size: 13px;
             padding: 10px 15px;
-            border-radius: 14px;
-            border: 1.5px solid #e5dfe3;
+            border-radius: 13px;
+            border: 1.5px solid #e7dfe9;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -110,8 +120,14 @@
             transition: background 0.15s, border-color 0.15s;
         }
         .btn-secondary:hover {
-            background: #faf7f6;
-            border-color: #d6cdd2;
+            background: #fcf6fa;
+            border-color: #d8cbe0;
+        }
+        /* Dark Charcoal-Navy Sidebar (Campus CRM Theme) */
+        .crm-sidebar {
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+            color: #cbd5e1;
         }
         .nav-item {
             width: 100%;
@@ -119,10 +135,10 @@
             align-items: center;
             gap: 12px;
             padding: 11px 14px;
-            border-radius: 14px;
-            font-size: 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
             font-weight: 600;
-            color: var(--slate-600);
+            color: #a6abc2;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -130,13 +146,13 @@
             transition: all 0.15s ease;
         }
         .nav-item:hover {
-            background: #f6f2f0;
-            color: var(--slate-900);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
         }
         .nav-item.active {
-            background: linear-gradient(135deg, #7352ff 0%, #5c38eb 100%);
+            background: linear-gradient(90deg, #e11d74 0%, #f43b8c 100%);
             color: #ffffff;
-            box-shadow: 0 6px 15px -4px rgba(108, 71, 255, 0.46);
+            box-shadow: 0 6px 16px -4px rgba(235, 34, 122, 0.55);
         }
         .badge {
             display: inline-flex;
@@ -154,7 +170,7 @@
         }
         .badge-completed {
             background: #f3f0ff;
-            color: #5b35e5;
+            color: #5b3df5;
         }
         .badge-upcoming {
             background: #fef3c7;
@@ -165,25 +181,59 @@
             color: #b45309;
         }
         .badge-attention {
-            background: #ffe4e6;
-            color: #be123c;
+            background: #ffe4ef;
+            color: #be125c;
         }
         .brand-logo-box {
-            background: linear-gradient(135deg, #7352ff 0%, #5c38eb 100%);
+            background: linear-gradient(135deg, #e11d74 0%, #f43b8c 100%);
             color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(108, 71, 255, 0.38);
+            box-shadow: 0 4px 14px -2px rgba(235, 34, 122, 0.45);
         }
         .session-pill {
-            background: #f5f2ff;
-            border: 1px solid #e4dcff;
-            color: #6c47ff;
+            background: var(--blue-50);
+            border: 1px solid var(--blue-200);
+            color: var(--blue-600);
+        }
+        /* Signature CRM Gradient Card Headers */
+        .crm-header-violet {
+            background: linear-gradient(90deg, #6e56f8 0%, #866dff 100%);
+            color: #ffffff;
+        }
+        .crm-header-pink {
+            background: linear-gradient(90deg, #ec388c 0%, #f56eb0 100%);
+            color: #ffffff;
+        }
+        .crm-header-blue {
+            background: linear-gradient(90deg, #2589f5 0%, #52a8ff 100%);
+            color: #ffffff;
+        }
+        .crm-header-teal {
+            background: linear-gradient(90deg, #0d9488 0%, #10b981 100%);
+            color: #ffffff;
+        }
+        /* KPI Stat Card Pastel Wave Footers */
+        .kpi-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-wave-violet {
+            background: linear-gradient(180deg, #ffffff 68%, #f3efff 100%);
+        }
+        .kpi-wave-blue {
+            background: linear-gradient(180deg, #ffffff 68%, #eef5ff 100%);
+        }
+        .kpi-wave-emerald {
+            background: linear-gradient(180deg, #ffffff 68%, #ecfdf3 100%);
+        }
+        .kpi-wave-pink {
+            background: linear-gradient(180deg, #ffffff 68%, #fff0f6 100%);
         }
         .star-btn {
             width: 38px;
             height: 38px;
             border-radius: 11px;
-            border: 1.5px solid #e5dfe3;
-            background: #faf7f6;
+            border: 1.5px solid #e7dfe9;
+            background: #fcf8fb;
             color: #94a3b8;
             font-size: 18px;
             display: inline-flex;
@@ -209,20 +259,20 @@
             min-width: 580px;
         }
         table.clean-table th {
-            background: #faf7f6;
-            color: #71717a;
+            background: #faf5f9;
+            color: #6b708a;
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             padding: 12px 14px;
             text-align: left;
-            border-bottom: 1px solid #ede6e3;
+            border-bottom: 1px solid #f0e6ee;
         }
         table.clean-table td {
             padding: 13px 14px;
             font-size: 13.5px;
-            border-bottom: 1px solid #f4efed;
+            border-bottom: 1px solid #f6eff4;
             vertical-align: middle;
         }
         .section-view {
@@ -239,8 +289,8 @@
         #signaturePad {
             touch-action: none;
             cursor: crosshair;
-            background: #faf7f6;
-            border: 1.5px dashed #d6cdd2;
+            background: #fcf8fb;
+            border: 1.5px dashed #d8cbe0;
             border-radius: 13px;
             width: 100%;
             height: 130px;
@@ -251,47 +301,50 @@
 <body>
 
     <!-- ==================== LOGIN SCREEN ==================== -->
-    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-[#faf6f5]">
-        <div class="soft-card w-full max-w-md p-6 sm:p-8">
-            <div class="flex items-center gap-3.5 mb-6">
-                <div class="w-12 h-12 rounded-2xl brand-logo-box font-extrabold text-base flex items-center justify-center tracking-wide">
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-[#fdf4f8]">
+        <div class="soft-card w-full max-w-md overflow-hidden">
+            <!-- Dark Navy CRM Brand Header -->
+            <div class="bg-[#171825] p-6 sm:px-8 flex items-center gap-3.5 border-b border-[#25273a]">
+                <div class="w-12 h-12 rounded-2xl brand-logo-box font-extrabold text-base flex items-center justify-center tracking-wide shrink-0">
                     JDIS
                 </div>
                 <div>
-                    <h1 class="text-xl font-extrabold text-slate-900 leading-tight">JDIS PTM Suite</h1>
-                    <p class="text-xs font-medium text-slate-500">Academic &amp; Parent-Teacher Meeting Portal</p>
+                    <h1 class="text-xl font-extrabold text-white leading-tight">JDIS PTM Suite</h1>
+                    <p class="text-xs font-medium text-slate-400 mt-0.5">JD International School &bull; PTM Portal</p>
                 </div>
             </div>
 
-            <div class="bg-[#faf7f6] border border-[#ebe4e1] rounded-xl p-3.5 mb-5 flex items-center justify-between gap-2">
-                <div>
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Coordinator Login</div>
-                    <div class="text-xs font-semibold text-slate-700 mt-0.5">User: <span class="text-[#6c47ff] font-bold">admin</span> &bull; Pass: <span class="text-[#6c47ff] font-bold">1234</span></div>
+            <div class="p-6 sm:p-8">
+                <div class="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-3.5 mb-5 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-[#2563eb]">Coordinator Login</div>
+                        <div class="text-xs font-semibold text-slate-700 mt-0.5">User: <span class="text-[#5b3df5] font-bold">admin</span> &bull; Pass: <span class="text-[#5b3df5] font-bold">1234</span></div>
+                    </div>
+                    <button type="button" onclick="quickFillLogin()" class="px-3 py-1.5 rounded-lg bg-[#e11d74] text-white hover:bg-[#c81866] text-xs font-bold shadow-sm transition">
+                        Fill &amp; Login
+                    </button>
                 </div>
-                <button type="button" onclick="quickFillLogin()" class="px-3 py-1.5 rounded-lg bg-[#f4f0ff] text-[#6c47ff] hover:bg-[#ebe4ff] text-xs font-bold border border-[#dfd5ff] transition">
-                    Fill &amp; Login
-                </button>
+
+                <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="form-label" for="loginUser">Username</label>
+                        <input type="text" id="loginUser" class="form-input" placeholder="Enter username (admin)" autocomplete="username" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="loginPass">Password</label>
+                        <input type="password" id="loginPass" class="form-input" placeholder="Enter password (1234)" autocomplete="current-password" required>
+                    </div>
+
+                    <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                        Invalid username or password. Please use admin / 1234.
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-3 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                        <span>Sign In to Dashboard</span>
+                    </button>
+                </form>
             </div>
-
-            <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="form-label" for="loginUser">Username</label>
-                    <input type="text" id="loginUser" class="form-input" placeholder="Enter username (admin)" autocomplete="username" required>
-                </div>
-                <div>
-                    <label class="form-label" for="loginPass">Password</label>
-                    <input type="password" id="loginPass" class="form-input" placeholder="Enter password (1234)" autocomplete="current-password" required>
-                </div>
-
-                <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-                    Invalid username or password. Please use admin / 1234.
-                </div>
-
-                <button type="submit" class="btn-primary w-full py-3 text-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
-                    <span>Sign In to Dashboard</span>
-                </button>
-            </form>
         </div>
     </div>
 
@@ -299,22 +352,22 @@
     <div id="appShell" class="hidden min-h-screen flex flex-col lg:flex-row">
 
         <!-- Mobile Drawer Backdrop -->
-        <div id="sidebarBackdrop" onclick="closeSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
+        <div id="sidebarBackdrop" onclick="closeSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
 
-        <!-- Sidebar Navigation Drawer -->
-        <aside id="sidebarDrawer" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-[#ede6e3] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+        <!-- Dark Charcoal-Navy Sidebar Navigation Drawer -->
+        <aside id="sidebarDrawer" class="crm-sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-72 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
             <!-- Brand Header -->
-            <div class="p-4 border-b border-[#f2ece9] flex items-center justify-between">
+            <div class="p-4 border-b border-[#25273a] flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl brand-logo-box font-extrabold text-sm flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-full bg-white text-[#171825] font-extrabold text-xs flex items-center justify-center ring-2 ring-[#e11d74]/70 shadow-sm">
                         JDIS
                     </div>
                     <div>
-                        <div class="text-sm font-extrabold text-slate-900 leading-tight">JDIS PTM Suite</div>
-                        <div class="text-[11px] font-medium text-slate-500">Jaipur Campus</div>
+                        <div class="text-sm font-extrabold text-white leading-tight tracking-tight">JDIS PTM Suite</div>
+                        <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">Connect &bull; Manage &bull; Grow</div>
                     </div>
                 </div>
-                <button type="button" onclick="closeSidebar()" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50" aria-label="Close menu">
+                <button type="button" onclick="closeSidebar()" class="lg:hidden w-9 h-9 rounded-xl border border-[#2d3047] flex items-center justify-center text-slate-300 hover:bg-white/10" aria-label="Close menu">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -322,7 +375,7 @@
             <!-- Navigation Links (Clean Minimalist, No Numbers) -->
             <nav class="flex-1 overflow-y-auto p-3.5 space-y-5">
                 <div>
-                    <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Analytics &amp; PTM</div>
+                    <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Analytics &amp; PTM</div>
                     <div class="space-y-1">
                         <button type="button" class="nav-item active" data-section="dashboardSection" onclick="switchSection('dashboardSection')">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -348,7 +401,7 @@
                 </div>
 
                 <div>
-                    <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">School Setup</div>
+                    <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">School Setup</div>
                     <div class="space-y-1">
                         <button type="button" class="nav-item" data-section="classesSection" onclick="switchSection('classesSection')">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -370,7 +423,7 @@
                 </div>
 
                 <div>
-                    <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Data &amp; Security</div>
+                    <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Data &amp; Security</div>
                     <div class="space-y-1">
                         <button type="button" class="nav-item" data-section="settingsSection" onclick="switchSection('settingsSection')">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -379,41 +432,50 @@
                     </div>
                 </div>
             </nav>
+
+            <!-- Sidebar Bottom Logout Footer (Matching Campus CRM Screenshot) -->
+            <div class="p-3.5 border-t border-[#25273a]">
+                <button type="button" onclick="doLogout()" class="nav-item text-slate-300 hover:text-rose-300 hover:bg-rose-500/10">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Logout Account</span>
+                </button>
+            </div>
         </aside>
 
         <!-- Main Workspace Column -->
         <div class="flex-1 flex flex-col min-w-0">
 
-            <!-- Sticky Two-Tier Mobile / Single-Row Desktop Top Bar (Zero Overlap) -->
-            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#ede6e3] px-4 py-2.5">
+            <!-- Crisp White Sticky Top Bar with Sky-Blue Session Pill -->
+            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#f0e6ee] px-4 py-2.5">
                 <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                     <!-- Row 1: Menu Button, JDIS Logo, Page Title, Logout -->
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <button type="button" onclick="openSidebar()" class="lg:hidden w-9 h-9 rounded-xl border border-[#e5dfe3] bg-white flex items-center justify-center text-slate-700 hover:bg-[#faf7f6] shrink-0" aria-label="Open menu">
+                            <button type="button" onclick="openSidebar()" class="lg:hidden w-9 h-9 rounded-xl border border-[#e7dfe9] bg-white flex items-center justify-center text-slate-700 hover:bg-[#fcf6fa] shrink-0" aria-label="Open menu">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                             </button>
                             <div class="lg:hidden w-9 h-9 rounded-xl brand-logo-box font-extrabold text-xs flex items-center justify-center shrink-0">
                                 JDIS
                             </div>
-                            <h2 id="topPageTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Dashboard &amp; Reports</h2>
+                            <h2 id="topPageTitle" class="text-base sm:text-lg font-extrabold text-[#181a26] truncate">Dashboard &amp; Reports</h2>
                         </div>
-                        <button type="button" onclick="doLogout()" class="sm:hidden px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold shrink-0">
+                        <button type="button" onclick="doLogout()" class="sm:hidden px-3 py-1.5 rounded-xl bg-rose-50 text-[#e11d74] border border-pink-200 text-xs font-bold shrink-0">
                             Logout
                         </button>
                     </div>
 
-                    <!-- Row 2 on Mobile / Right Side on Desktop: Session Switcher + Add Session + Logout -->
+                    <!-- Row 2 on Mobile / Right Side on Desktop: Sky-Blue Session Pill + Indigo Add Session + Logout -->
                     <div class="flex items-center justify-between sm:justify-end gap-2">
-                        <div class="inline-flex items-center gap-1.5 session-pill rounded-full px-3 py-1">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#6c47ff]">Session:</span>
-                            <select id="globalSessionSelect" onchange="onSessionChange(this.value)" class="bg-transparent text-xs font-extrabold text-[#5c38eb] outline-none cursor-pointer pr-1"></select>
+                        <div class="inline-flex items-center gap-1.5 session-pill rounded-full px-3.5 py-1.5">
+                            <svg class="w-3.5 h-3.5 text-[#2563eb] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2563eb]">Session:</span>
+                            <select id="globalSessionSelect" onchange="onSessionChange(this.value)" class="bg-transparent text-xs font-extrabold text-[#1d4ed8] outline-none cursor-pointer pr-1"></select>
                         </div>
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="openNewSessionModal()" class="btn-primary py-1.5 px-3.5 text-xs rounded-full">
                                 + Session
                             </button>
-                            <button type="button" onclick="doLogout()" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 text-xs font-bold transition">
+                            <button type="button" onclick="doLogout()" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-xl bg-pink-50 text-[#e11d74] hover:bg-pink-100 border border-pink-200 text-xs font-bold transition">
                                 Logout
                             </button>
                         </div>
@@ -426,82 +488,90 @@
 
                 <!-- ==================== 1. DASHBOARD & REPORTS ==================== -->
                 <section id="dashboardSection" class="section-view active space-y-5">
-                    <!-- KPI Summary Grid -->
+                    <!-- KPI Summary Grid (Campus CRM Solid Icon Badges + Pastel Wave Tint) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                        <div class="soft-card p-5 border-b-4 border-b-[#7c3aed]">
+                        <div class="soft-card kpi-card kpi-wave-violet p-5">
                             <div class="flex items-start justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-[#f4f0ff] text-[#6c47ff] flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7c5dfa] to-[#6344f5] text-white shadow-md shadow-violet-200 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-xs font-bold text-slate-400">Total Students</div>
-                                    <div id="kpiStudents" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+                                    <div id="kpiStudents" class="text-2xl font-extrabold text-[#181a26] mt-0.5">0</div>
                                 </div>
                             </div>
-                            <div id="kpiStudentsSub" class="text-xs font-medium text-slate-500 mt-3">Enrolled across active classes</div>
+                            <div id="kpiStudentsSub" class="text-xs font-medium text-slate-500 mt-4">Enrolled across active classes</div>
                         </div>
 
-                        <div class="soft-card p-5 border-b-4 border-b-[#3b82f6]">
+                        <div class="soft-card kpi-card kpi-wave-blue p-5">
                             <div class="flex items-start justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#4e8ef7] to-[#2563eb] text-white shadow-md shadow-blue-200 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-xs font-bold text-slate-400">Total Teachers</div>
-                                    <div id="kpiTeachers" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+                                    <div id="kpiTeachers" class="text-2xl font-extrabold text-[#181a26] mt-0.5">0</div>
                                 </div>
                             </div>
-                            <div class="text-xs font-medium text-slate-500 mt-3">Active teaching faculty</div>
+                            <div class="text-xs font-medium text-slate-500 mt-4">Active teaching faculty</div>
                         </div>
 
-                        <div class="soft-card p-5 border-b-4 border-b-[#10b981]">
+                        <div class="soft-card kpi-card kpi-wave-emerald p-5">
                             <div class="flex items-start justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#34d399] to-[#16a34a] text-white shadow-md shadow-emerald-200 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-xs font-bold text-slate-400">PTMs Completed (Session)</div>
-                                    <div id="kpiPtms" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+                                    <div id="kpiPtms" class="text-2xl font-extrabold text-[#181a26] mt-0.5">0</div>
                                 </div>
                             </div>
-                            <div id="kpiPtmsSub" class="text-xs font-medium text-slate-500 mt-3">Session overview</div>
+                            <div id="kpiPtmsSub" class="text-xs font-medium text-slate-500 mt-4">Session overview</div>
                         </div>
 
-                        <div class="soft-card p-5 border-b-4 border-b-[#f43f5e]">
+                        <div class="soft-card kpi-card kpi-wave-pink p-5">
                             <div class="flex items-start justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#f45b9b] to-[#e11d74] text-white shadow-md shadow-pink-200 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-xs font-bold text-slate-400">Total Classes</div>
-                                    <div id="kpiClasses" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+                                    <div id="kpiClasses" class="text-2xl font-extrabold text-[#181a26] mt-0.5">0</div>
                                 </div>
                             </div>
-                            <div class="text-xs font-medium text-slate-500 mt-3">Active classes &amp; sections</div>
+                            <div class="text-xs font-medium text-slate-500 mt-4">Active classes &amp; sections</div>
                         </div>
                     </div>
 
-                    <!-- Selected PTM Analytics Selector Card (Defaults to "-- Select a PTM --") -->
-                    <div id="dashPtmSelectorCard" class="soft-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
+                    <!-- Selected PTM Analytics Selector Card (Indigo-Violet CRM Pipeline Banner) -->
+                    <div id="dashPtmSelectorCard" class="soft-card overflow-hidden">
+                        <div class="crm-header-violet px-5 py-3 flex items-center justify-between gap-2 flex-wrap">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#6c47ff]">Selected PTM Analytics</span>
-                                <span id="dashSelectedPtmBadge" class="badge hidden"></span>
+                                <span class="text-xs sm:text-sm font-extrabold tracking-tight text-white">Selected PTM Analytics</span>
+                                <span class="text-[11px] font-medium text-violet-100 hidden sm:inline">&bull; Real-time turnout &amp; feedback distribution</span>
                             </div>
-                            <h3 id="dashSelectedPtmTitle" class="text-lg font-extrabold text-slate-900 mt-1">Select a PTM</h3>
+                            <span id="dashSelectedPtmBadge" class="badge hidden"></span>
                         </div>
-                        <div class="w-full sm:w-80">
-                            <label class="form-label" for="dashReportPtmSelect">Select / Switch PTM Event</label>
-                            <select id="dashReportPtmSelect" onchange="onDashboardPtmSelect(this.value)" class="form-input border-2 border-[#c4b5fd] font-semibold"></select>
+                        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Selection</div>
+                                <h3 id="dashSelectedPtmTitle" class="text-lg font-extrabold text-[#181a26] mt-0.5">Select a PTM</h3>
+                            </div>
+                            <div class="w-full sm:w-80">
+                                <label class="form-label" for="dashReportPtmSelect">Select / Switch PTM Event</label>
+                                <select id="dashReportPtmSelect" onchange="onDashboardPtmSelect(this.value)" class="form-input border-2 border-[#c7b9ff] font-semibold"></select>
+                            </div>
                         </div>
+                        <!-- Quick-Select Strip Showing All Same-Date Active PTMs Live Today -->
+                        <div id="dashActiveTodayBar" class="hidden px-4 sm:px-5 pb-4 pt-0 flex items-center gap-2 flex-wrap"></div>
                     </div>
 
                     <!-- Prompt Card Shown Until a PTM Is Selected -->
                     <div id="dashSelectPromptCard" class="soft-card p-6 sm:p-8 text-center space-y-2">
-                        <div class="w-12 h-12 rounded-2xl bg-[#f4f0ff] text-[#6c47ff] flex items-center justify-center mx-auto">
+                        <div class="w-12 h-12 rounded-2xl bg-[#f3f0ff] text-[#6c4ff6] flex items-center justify-center mx-auto">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                         </div>
-                        <h4 class="text-base font-extrabold text-slate-900">Select a PTM Event to View Analytics</h4>
+                        <h4 class="text-base font-extrabold text-[#181a26]">Select a PTM Event to View Analytics</h4>
                         <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Choose a Completed, Active, or Upcoming PTM from the dropdown above to inspect turnout heatmaps, parameter satisfaction gauges, and parent follow-up reminders.</p>
                     </div>
 
@@ -509,92 +579,96 @@
                     <div id="dashReportWorkspace" class="hidden space-y-5">
                         <!-- Selected PTM Summary Metrics Row -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div class="soft-card p-5">
+                            <div class="soft-card p-5 border-t-4 border-t-[#6c4ff6]">
                                 <div class="text-xs font-bold text-slate-400">Parents Attended</div>
-                                <div id="dashTurnoutCount" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 0</div>
+                                <div id="dashTurnoutCount" class="text-2xl font-extrabold text-[#181a26] mt-1">0 / 0</div>
                                 <div id="dashTurnoutPct" class="text-xs font-bold text-emerald-600 mt-1">0% Turnout</div>
                             </div>
-                            <div class="soft-card p-5">
+                            <div class="soft-card p-5 border-t-4 border-t-[#f59e0b]">
                                 <div class="text-xs font-bold text-slate-400">Pending Visits</div>
                                 <div id="dashPendingCount" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
                                 <div class="text-xs font-medium text-slate-500 mt-1">Awaiting parent check-in</div>
                             </div>
-                            <div class="soft-card p-5">
+                            <div class="soft-card p-5 border-t-4 border-t-[#ec388c]">
                                 <div class="text-xs font-bold text-slate-400">Average Satisfaction</div>
-                                <div id="dashAvgRating" class="text-2xl font-extrabold text-[#6c47ff] mt-1">0.0 / 5.0</div>
+                                <div id="dashAvgRating" class="text-2xl font-extrabold text-[#e11d74] mt-1">0.0 / 5.0</div>
                                 <div class="text-xs font-medium text-slate-500 mt-1">Across all parent ratings</div>
                             </div>
                         </div>
 
-                        <!-- Charts Row (Donut + Heatmap Matrix & Satisfaction Gauge + Performance Meters) -->
+                        <!-- Charts Row (Hot-Pink Turnout Matrix & Sky-Blue Satisfaction Analytics) -->
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <!-- Analytical Tool 1: Attendance Donut Gauge & Class-Wise Heatmap Matrix -->
-                            <div class="soft-card p-5 flex flex-col gap-4">
-                                <div class="flex items-start justify-between gap-2">
+                            <!-- Analytical Tool 1: Hot-Pink Gradient Header + Attendance Donut & Class-Wise Heatmap -->
+                            <div class="soft-card overflow-hidden flex flex-col">
+                                <div class="crm-header-pink px-5 py-3.5 flex items-start justify-between gap-2">
                                     <div>
-                                        <h4 class="text-sm font-extrabold text-slate-800">Class-Wise Turnout Matrix</h4>
-                                        <p class="text-[11px] font-medium text-slate-500 mt-0.5">Overall attendance gauge &amp; interactive class heatmap (tap a class to inspect)</p>
+                                        <h4 class="text-sm font-extrabold text-white">Class-Wise Turnout Matrix</h4>
+                                        <p class="text-[11px] font-medium text-pink-100 mt-0.5">Attendance gauge &amp; interactive class heatmap</p>
                                     </div>
-                                    <span class="badge badge-completed">Donut &amp; Heatmap</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold whitespace-nowrap">Donut &amp; Heatmap</span>
                                 </div>
 
-                                <!-- Compact Donut Gauge + Insight Summary -->
-                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-[#faf7f6] border border-[#ede6e3] rounded-2xl p-3.5">
-                                    <div class="sm:col-span-5 relative h-36 flex items-center justify-center">
-                                        <canvas id="turnoutChart"></canvas>
-                                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                            <span id="turnoutGaugePct" class="text-xl font-extrabold text-slate-900">0%</span>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Turnout</span>
+                                <div class="p-5 flex flex-col gap-4 flex-1">
+                                    <!-- Compact Donut Gauge + Insight Summary -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-[#fcf6fa] border border-[#f3e6ef] rounded-2xl p-3.5">
+                                        <div class="sm:col-span-5 relative h-36 flex items-center justify-center">
+                                            <canvas id="turnoutChart"></canvas>
+                                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                                <span id="turnoutGaugePct" class="text-xl font-extrabold text-[#181a26]">0%</span>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Turnout</span>
+                                            </div>
                                         </div>
+                                        <div id="turnoutInsightStrip" class="sm:col-span-7 space-y-2"></div>
                                     </div>
-                                    <div id="turnoutInsightStrip" class="sm:col-span-7 space-y-2"></div>
-                                </div>
 
-                                <!-- Class-Wise Color-Coded Heatmap Tiles -->
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between flex-wrap gap-2">
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">All Classes Heatmap</span>
-                                        <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500">
-                                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span>0%</span>
-                                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>1-39%</span>
-                                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#8b6bff]"></span>40-74%</span>
-                                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>75%+</span>
+                                    <!-- Class-Wise Color-Coded Heatmap Tiles -->
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between flex-wrap gap-2">
+                                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">All Classes Heatmap</span>
+                                            <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500">
+                                                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span>0%</span>
+                                                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>1-39%</span>
+                                                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#6c4ff6]"></span>40-74%</span>
+                                                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#e11d74]"></span>75%+</span>
+                                            </div>
                                         </div>
+                                        <div id="turnoutHeatmapGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
                                     </div>
-                                    <div id="turnoutHeatmapGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
                                 </div>
                             </div>
 
-                            <!-- Analytical Tool 2: Satisfaction Semi-Donut Gauge & Parameter Performance Meters -->
-                            <div class="soft-card p-5 flex flex-col gap-4">
-                                <div class="flex items-start justify-between gap-2">
+                            <!-- Analytical Tool 2: Royal-Blue Gradient Header + Satisfaction Gauge & Performance Meters -->
+                            <div class="soft-card overflow-hidden flex flex-col">
+                                <div class="crm-header-blue px-5 py-3.5 flex items-start justify-between gap-2">
                                     <div>
-                                        <h4 class="text-sm font-extrabold text-slate-800">Parameter Satisfaction Analytics</h4>
-                                        <p class="text-[11px] font-medium text-slate-500 mt-0.5">Rating tier distribution gauge &amp; detailed parameter scorecards</p>
+                                        <h4 class="text-sm font-extrabold text-white">Parameter Satisfaction Analytics</h4>
+                                        <p class="text-[11px] font-medium text-blue-100 mt-0.5">Rating tier gauge &amp; detailed parameter scorecards</p>
                                     </div>
-                                    <span class="badge badge-active">Gauge &amp; Meters</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold whitespace-nowrap">Gauge &amp; Meters</span>
                                 </div>
 
-                                <!-- Semi-Donut Satisfaction Gauge + Rating Distribution Chips -->
-                                <div class="bg-[#faf7f6] border border-[#ede6e3] rounded-2xl p-3.5 space-y-3">
-                                    <div class="relative h-36 flex items-center justify-center">
-                                        <canvas id="parameterChart"></canvas>
-                                        <div class="absolute bottom-2 inset-x-0 flex flex-col items-center justify-end pointer-events-none">
-                                            <span id="satisfactionGaugeScore" class="text-2xl font-extrabold text-slate-900 leading-none">0.0</span>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">Out of 5.0</span>
+                                <div class="p-5 flex flex-col gap-4 flex-1">
+                                    <!-- Semi-Donut Satisfaction Gauge + Rating Distribution Chips -->
+                                    <div class="bg-[#f5f9ff] border border-[#dceafe] rounded-2xl p-3.5 space-y-3">
+                                        <div class="relative h-36 flex items-center justify-center">
+                                            <canvas id="parameterChart"></canvas>
+                                            <div class="absolute bottom-2 inset-x-0 flex flex-col items-center justify-end pointer-events-none">
+                                                <span id="satisfactionGaugeScore" class="text-2xl font-extrabold text-[#181a26] leading-none">0.0</span>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">Out of 5.0</span>
+                                            </div>
                                         </div>
+                                        <div id="satisfactionTierChips" class="grid grid-cols-3 gap-2"></div>
                                     </div>
-                                    <div id="satisfactionTierChips" class="grid grid-cols-3 gap-2"></div>
-                                </div>
 
-                                <!-- Full-Width Parameter Progress Scorecards (Zero Clipping) -->
-                                <div id="parameterScorePills" class="space-y-3"></div>
+                                    <!-- Full-Width Parameter Progress Scorecards (Zero Clipping) -->
+                                    <div id="parameterScorePills" class="space-y-3"></div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Parent Follow-Up & Attention Reminders -->
                         <div class="soft-card overflow-hidden">
-                            <div class="bg-gradient-to-r from-[#0d9488] to-[#059669] p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="crm-header-teal p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
                                     <h4 class="text-base font-extrabold">Parent Follow-Up &amp; Attention Reminders</h4>
                                     <p class="text-xs text-teal-100 mt-0.5">Pending PTM visits and low/moderate ratings requiring coordinator follow-up</p>
@@ -691,7 +765,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                             <div>
                                 <h4 class="text-base font-extrabold text-slate-900">Scheduled PTM Events</h4>
-                                <p class="text-xs text-slate-500">Only a PTM scheduled for today's date can be Active. Past-date PTMs are locked as Completed.</p>
+                                <p class="text-xs text-slate-500">Only PTMs scheduled for today's date can be Active. Multiple PTMs on today's date activate together. Past-date PTMs are locked as Completed.</p>
                             </div>
                         </div>
                         <div class="table-wrap border border-slate-200/80 rounded-xl">
@@ -717,7 +791,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h3 class="text-lg font-extrabold text-slate-900">Staff Duty for PTM</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Assign class teachers and faculty duty counters for the currently Active PTM.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Assign class teachers and faculty duty counters for Active and Upcoming PTMs.</p>
                             </div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <button type="button" onclick="openDutyPreviewModal()" class="btn-secondary">Preview Chart</button>
@@ -725,11 +799,11 @@
                             </div>
                         </div>
 
-                        <!-- Notice When No Active PTM Exists -->
+                        <!-- Notice When No Active or Upcoming PTM Exists -->
                         <div id="noActivePtmDutyNotice" class="hidden mt-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <div class="text-sm font-extrabold text-rose-800">No PTM is currently Active!</div>
-                                <p class="text-xs text-rose-700 mt-0.5">Please set at least one today's PTM status to <strong>Active</strong> before assigning or viewing staff duty.</p>
+                                <div class="text-sm font-extrabold text-rose-800">No Active or Upcoming PTM Found!</div>
+                                <p class="text-xs text-rose-700 mt-0.5">Please schedule an <strong>Upcoming</strong> PTM or activate today's PTM first before assigning staff duty.</p>
                             </div>
                             <button type="button" onclick="switchSection('schedulePtmSection')" class="btn-primary shrink-0 text-xs">
                                 Go to Schedule a PTM
@@ -738,7 +812,7 @@
 
                         <form id="staffDutyForm" onsubmit="saveDutyRoster(event)" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             <div>
-                                <label class="form-label" for="dutyPtmSelect">Active PTM Event *</label>
+                                <label class="form-label" for="dutyPtmSelect">Active / Upcoming PTM *</label>
                                 <select id="dutyPtmSelect" onchange="renderDutyRosterTable()" class="form-input" required></select>
                             </div>
                             <div>
@@ -810,14 +884,17 @@
 
                     <form id="parentFeedbackForm" onsubmit="handleFeedbackSubmit(event)" class="space-y-5">
                         <div class="soft-card p-5 sm:p-6 space-y-4">
-                            <div class="border-l-4 border-[#6c47ff] pl-3">
+                            <div class="border-l-4 border-[#e11d74] pl-3">
                                 <h4 class="text-sm font-extrabold text-slate-900">Step 1: Student &amp; PTM Details</h4>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="form-label" for="fbPtmSelect">Active PTM Event *</label>
-                                    <select id="fbPtmSelect" class="form-input border-[#c4b5fd]" required></select>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <label class="form-label mb-0" for="fbPtmSelect">Active PTM Event *</label>
+                                        <span id="fbActiveCountBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold"></span>
+                                    </div>
+                                    <select id="fbPtmSelect" onchange="onFbClassChange()" class="form-input border-[#c7b9ff]" required></select>
                                 </div>
                                 <div>
                                     <label class="form-label" for="fbClassSelect">Class &amp; Section *</label>
@@ -843,14 +920,14 @@
                         </div>
 
                         <div class="soft-card p-5 sm:p-6 space-y-4">
-                            <div class="border-l-4 border-emerald-600 pl-3">
+                            <div class="border-l-4 border-[#2589f5] pl-3">
                                 <h4 class="text-sm font-extrabold text-slate-900">Step 2: Performance Parameters (1 to 5 Stars)</h4>
                             </div>
                             <div id="fbParametersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                         </div>
 
                         <div class="soft-card p-5 sm:p-6 space-y-4">
-                            <div class="border-l-4 border-amber-500 pl-3">
+                            <div class="border-l-4 border-[#6c4ff6] pl-3">
                                 <h4 class="text-sm font-extrabold text-slate-900">Step 3: Remarks &amp; Parent Digital Signature</h4>
                             </div>
                             <div>
@@ -1164,7 +1241,7 @@
 
     <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
     <script>
-        var STORAGE_KEY = 'jdis_ptm_suite_v6';
+        var STORAGE_KEY = 'jdis_ptm_suite_v7';
         var AUTH_KEY = 'jdis_ptm_logged_in_v4';
         var appState = null;
         var selectedDashPtmId = '';
@@ -1229,12 +1306,14 @@
         }
 
         // ==================== DEMO DATA BUILDER ====================
-        // Nursery to Class XII (15 classes), 5 students per class (75 total),
-        // 1 Completed PTM, 1 Active PTM (today), 1 Upcoming PTM, and pre-filled Parent Feedbacks.
+        // Nursery to Class XII (15 classes), 10 students per class (150 total),
+        // 25 teachers, 5 PTMs (2 Completed, 1 Active, 2 Upcoming), and pre-filled Parent Feedbacks.
         function buildDemoData() {
-            var completedDate = getOffsetDateStr(-45);
+            var completedDate1 = getOffsetDateStr(-90);
+            var completedDate2 = getOffsetDateStr(-42);
             var today = getTodayStr();
-            var upcomingDate = getOffsetDateStr(30);
+            var upcomingDate1 = getOffsetDateStr(25);
+            var upcomingDate2 = getOffsetDateStr(65);
             var session = '2026-2027';
 
             var teachers = [
@@ -1247,19 +1326,34 @@
                 { id: 't7', name: 'Mrs. Meera Saxena', subject: 'Chemistry & Biology', phone: '9829011207' },
                 { id: 't8', name: 'Mr. Rajeshwari Mehta', subject: 'Accountancy & Commerce', phone: '9829011208' },
                 { id: 't9', name: 'Mrs. Shalini Tiwari', subject: 'Computer Science', phone: '9829011209' },
-                { id: 't10', name: 'Mr. Hemant Bhargava', subject: 'Economics & Business', phone: '9829011210' }
+                { id: 't10', name: 'Mr. Hemant Bhargava', subject: 'Economics & Business', phone: '9829011210' },
+                { id: 't11', name: 'Mrs. Kavita Pareek', subject: 'Pre-Primary & Art', phone: '9829011211' },
+                { id: 't12', name: 'Mr. Sanjay Shekhawat', subject: 'Physical Education', phone: '9829011212' },
+                { id: 't13', name: 'Mrs. Ritu Khandelwal', subject: 'English Literature', phone: '9829011213' },
+                { id: 't14', name: 'Mr. Manoj Choudhary', subject: 'Applied Mathematics', phone: '9829011214' },
+                { id: 't15', name: 'Mrs. Pooja Agarwal', subject: 'Environmental Studies', phone: '9829011215' },
+                { id: 't16', name: 'Mr. Gaurav Mathur', subject: 'History & Civics', phone: '9829011216' },
+                { id: 't17', name: 'Mrs. Neha Singhal', subject: 'Biology & Lab', phone: '9829011217' },
+                { id: 't18', name: 'Mr. Ashish Patni', subject: 'Information Practices', phone: '9829011218' },
+                { id: 't19', name: 'Mrs. Vandana Garg', subject: 'Hindi Literature', phone: '9829011219' },
+                { id: 't20', name: 'Mr. Rohit Bansal', subject: 'Geography', phone: '9829011220' },
+                { id: 't21', name: 'Mrs. Seema Maheshwari', subject: 'Music & Performing Arts', phone: '9829011221' },
+                { id: 't22', name: 'Mr. Nitin Goyal', subject: 'Business Studies', phone: '9829011222' },
+                { id: 't23', name: 'Mrs. Archana Mishra', subject: 'French & Languages', phone: '9829011223' },
+                { id: 't24', name: 'Mr. Pradeep Saini', subject: 'Chemistry', phone: '9829011224' },
+                { id: 't25', name: 'Mrs. Swati Jain', subject: 'Counseling & Life Skills', phone: '9829011225' }
             ];
 
             var classes = [
-                { id: 'c1', name: 'Nursery - A', teacherId: 't1' },
+                { id: 'c1', name: 'Nursery - A', teacherId: 't11' },
                 { id: 'c2', name: 'LKG - A', teacherId: 't1' },
-                { id: 'c3', name: 'UKG - A', teacherId: 't5' },
+                { id: 'c3', name: 'UKG - A', teacherId: 't15' },
                 { id: 'c4', name: 'Class I - A', teacherId: 't3' },
-                { id: 'c5', name: 'Class II - A', teacherId: 't2' },
+                { id: 'c5', name: 'Class II - A', teacherId: 't13' },
                 { id: 'c6', name: 'Class III - A', teacherId: 't4' },
                 { id: 'c7', name: 'Class IV - A', teacherId: 't2' },
-                { id: 'c8', name: 'Class V - A', teacherId: 't3' },
-                { id: 'c9', name: 'Class VI - A', teacherId: 't4' },
+                { id: 'c8', name: 'Class V - A', teacherId: 't19' },
+                { id: 'c9', name: 'Class VI - A', teacherId: 't16' },
                 { id: 'c10', name: 'Class VII - A', teacherId: 't5' },
                 { id: 'c11', name: 'Class VIII - A', teacherId: 't9' },
                 { id: 'c12', name: 'Class IX - A', teacherId: 't6' },
@@ -1268,131 +1362,58 @@
                 { id: 'c15', name: 'Class XII - A', teacherId: 't10' }
             ];
 
-            var studentRosterByClass = {
-                c1: [
-                    ['Aarav Sharma', 'Mr. Rajesh Sharma'],
-                    ['Ananya Gupta', 'Mrs. Neha Gupta'],
-                    ['Vihaan Verma', 'Mr. Sanjay Verma'],
-                    ['Siya Agarwal', 'Mrs. Monika Agarwal'],
-                    ['Reyansh Jain', 'Mr. Nitin Jain']
-                ],
-                c2: [
-                    ['Kabir Singh', 'Mr. Harpreet Singh'],
-                    ['Myra Pareek', 'Mr. Manish Pareek'],
-                    ['Atharv Joshi', 'Mrs. Kavita Joshi'],
-                    ['Pari Meena', 'Mr. Suresh Meena'],
-                    ['Yuvaan Goyal', 'Mr. Ankur Goyal']
-                ],
-                c3: [
-                    ['Vivaan Khandelwal', 'Mrs. Pooja Khandelwal'],
-                    ['Aadhya Bansal', 'Mr. Rohit Bansal'],
-                    ['Ishaan Rathore', 'Mr. Gajendra Rathore'],
-                    ['Navya Choudhary', 'Mrs. Ritu Choudhary'],
-                    ['Rudra Tiwari', 'Mr. Alok Tiwari']
-                ],
-                c4: [
-                    ['Diya Mathur', 'Mrs. Swati Mathur'],
-                    ['Arnav Sharma', 'Mr. Pradeep Sharma'],
-                    ['Prisha Saxena', 'Mrs. Rachna Saxena'],
-                    ['Shaurya Gupta', 'Mr. Vivek Gupta'],
-                    ['Avni Maheshwari', 'Mr. Gaurav Maheshwari']
-                ],
-                c5: [
-                    ['Advik Pareek', 'Mr. Pankaj Pareek'],
-                    ['Saanvi Shekhawat', 'Mr. Pratap Shekhawat'],
-                    ['Krishna Agarwal', 'Mrs. Sunita Agarwal'],
-                    ['Meera Nair', 'Mr. Vinod Nair'],
-                    ['Darsh Jain', 'Mr. Amit Jain']
-                ],
-                c6: [
-                    ['Lakshya Bansal', 'Mr. Rakesh Bansal'],
-                    ['Ira Verma', 'Mrs. Meenakshi Verma'],
-                    ['Ayaan Khan', 'Mr. Imran Khan'],
-                    ['Riya Soni', 'Mr. Mahesh Soni'],
-                    ['Devansh Garg', 'Mr. Sunil Garg']
-                ],
-                c7: [
-                    ['Kiara Mathur', 'Mrs. Alka Mathur'],
-                    ['Parth Sharma', 'Mr. Dinesh Sharma'],
-                    ['Anvi Singhal', 'Mr. Mukesh Singhal'],
-                    ['Yashvardhan Singh', 'Mr. Mahendra Singh'],
-                    ['Trisha Bhargava', 'Mrs. Seema Bhargava']
-                ],
-                c8: [
-                    ['Arjun Shekhawat', 'Mr. Bhupendra Shekhawat'],
-                    ['Nitya Khandelwal', 'Mr. Vikas Khandelwal'],
-                    ['Rohan Mehta', 'Mr. Sandeep Mehta'],
-                    ['Tanvi Joshi', 'Mrs. Rekha Joshi'],
-                    ['Kushagra Patni', 'Mr. Ajay Patni']
-                ],
-                c9: [
-                    ['Samarth Gupta', 'Mr. Naveen Gupta'],
-                    ['Aarohi Rathore', 'Mrs. Kiran Rathore'],
-                    ['Pranav Mishra', 'Mr. Satish Mishra'],
-                    ['Gauri Agarwal', 'Mr. Tarun Agarwal'],
-                    ['Harshil Jain', 'Mr. Kamal Jain']
-                ],
-                c10: [
-                    ['Ritvik Sharma', 'Mr. Ashok Sharma'],
-                    ['Sneha Choudhary', 'Mr. Rajendra Choudhary'],
-                    ['Dhruv Saxena', 'Mr. Manoj Saxena'],
-                    ['Lavanya Tiwari', 'Mrs. Vandana Tiwari'],
-                    ['Siddharth Saini', 'Mr. Prem Saini']
-                ],
-                c11: [
-                    ['Manav Kulkarni', 'Mr. Prasad Kulkarni'],
-                    ['Khushi Pareek', 'Mrs. Jyoti Pareek'],
-                    ['Aryan Malhotra', 'Mr. Deepak Malhotra'],
-                    ['Manya Verma', 'Mr. Girish Verma'],
-                    ['Omkar Yadav', 'Mr. Ramesh Yadav']
-                ],
-                c12: [
-                    ['Utkarsh Agarwal', 'Mr. Vinay Agarwal'],
-                    ['Ishita Jain', 'Mrs. Shalini Jain'],
-                    ['Kartikeya Singh', 'Mr. Devendra Singh'],
-                    ['Bhavya Sharma', 'Mr. Anil Sharma'],
-                    ['Nikhil Meena', 'Mr. Ramprasad Meena']
-                ],
-                c13: [
-                    ['Vedant Garg', 'Mr. Naresh Garg'],
-                    ['Shreya Mathur', 'Mrs. Neeta Mathur'],
-                    ['Raghav Bansal', 'Mr. Yogesh Bansal'],
-                    ['Aditi Khandelwal', 'Mr. Subhash Khandelwal'],
-                    ['Tanmay Joshi', 'Mr. Prakash Joshi']
-                ],
-                c14: [
-                    ['Kunal Mehta', 'Mr. Rajesh Mehta'],
-                    ['Roshni Gupta', 'Mrs. Archana Gupta'],
-                    ['Abhinav Rathore', 'Mr. Surendra Rathore'],
-                    ['Palak Soni', 'Mr. Dilip Soni'],
-                    ['Yuvraj Choudhary', 'Mr. Kailash Choudhary']
-                ],
-                c15: [
-                    ['Anirudh Sharma', 'Mr. Mohan Sharma'],
-                    ['Divya Bhargava', 'Mrs. Mamta Bhargava'],
-                    ['Shubham Singhal', 'Mr. Ratan Singhal'],
-                    ['Nandini Tiwari', 'Mr. Harish Tiwari'],
-                    ['Prateek Verma', 'Mr. Gopal Verma']
-                ]
-            };
+            // Generate 150 realistic students (10 per class across all 15 classes)
+            var firstNames = [
+                'Aarav', 'Ananya', 'Vihaan', 'Siya', 'Reyansh', 'Kabir', 'Myra', 'Atharv', 'Pari', 'Yuvaan',
+                'Vivaan', 'Aadhya', 'Ishaan', 'Navya', 'Rudra', 'Diya', 'Arnav', 'Prisha', 'Shaurya', 'Avni',
+                'Advik', 'Saanvi', 'Krishna', 'Meera', 'Darsh', 'Lakshya', 'Ira', 'Ayaan', 'Riya', 'Devansh',
+                'Kiara', 'Parth', 'Anvi', 'Yash', 'Trisha', 'Arjun', 'Nitya', 'Rohan', 'Tanvi', 'Kushagra',
+                'Samarth', 'Aarohi', 'Pranav', 'Gauri', 'Harshil', 'Ritvik', 'Sneha', 'Dhruv', 'Lavanya', 'Siddharth',
+                'Manav', 'Khushi', 'Aryan', 'Manya', 'Omkar', 'Utkarsh', 'Ishita', 'Kartik', 'Bhavya', 'Nikhil',
+                'Vedant', 'Shreya', 'Raghav', 'Aditi', 'Tanmay', 'Kunal', 'Roshni', 'Abhinav', 'Palak', 'Yuvraj',
+                'Anirudh', 'Divya', 'Shubham', 'Nandini', 'Prateek', 'Dev', 'Kavya', 'Harsh', 'Mahika', 'Chirag',
+                'Niharika', 'Soham', 'Vanya', 'Aayush', 'Riddhi', 'Tejas', 'Anika', 'Mayank', 'Pihu', 'Rishabh',
+                'Tanya', 'Varun', 'Zoya', 'Karan', 'Shruti', 'Sagar', 'Charvi', 'Naman', 'Aashi', 'Gaurav',
+                'Esha', 'Mohit', 'Aakriti', 'Laksh', 'Jhanvi', 'Piyush', 'Kritika', 'Akash', 'Vaishnavi', 'Tarun',
+                'Rashi', 'Sumit', 'Saloni', 'Deepesh', 'Drishti', 'Rajat', 'Simran', 'Tushar', 'Muskan', 'ankit',
+                'Anjali', 'Vivek', 'Prerna', 'Saurabh', 'Garima', 'Nilesh', 'Sakshi', 'Uday', 'Nidhi', 'Himanshu',
+                'Komal', 'Yashika', 'Gopal', 'Aarti', 'Pankaj', 'Pooja', 'Ravindra', 'Megha', 'lokesh', 'Sonali',
+                'Keshav', 'Preeti', 'Aaditya', 'Bhumika', 'Chaitanya', 'Damini', 'Eklavya', 'Falguni', 'Girish', 'Heena'
+            ];
+            var lastNames = [
+                'Sharma', 'Gupta', 'Verma', 'Agarwal', 'Jain', 'Singh', 'Pareek', 'Joshi', 'Meena', 'Goyal',
+                'Khandelwal', 'Bansal', 'Rathore', 'Choudhary', 'Tiwari', 'Mathur', 'Saxena', 'Maheshwari', 'Shekhawat', 'Nair',
+                'Khan', 'Soni', 'Garg', 'Singhal', 'Bhargava', 'Mehta', 'Patni', 'Mishra', 'Saini', 'Kulkarni'
+            ];
+            var parentPrefixes = [
+                'Mr. Rajesh', 'Mrs. Neha', 'Mr. Sanjay', 'Mrs. Monika', 'Mr. Nitin', 'Mr. Harpreet', 'Mr. Manish', 'Mrs. Kavita',
+                'Mr. Suresh', 'Mr. Ankur', 'Mrs. Pooja', 'Mr. Rohit', 'Mr. Gajendra', 'Mrs. Ritu', 'Mr. Alok', 'Mrs. Swati',
+                'Mr. Pradeep', 'Mrs. Rachna', 'Mr. Vivek', 'Mr. Gaurav', 'Mr. Pankaj', 'Mr. Pratap', 'Mrs. Sunita', 'Mr. Vinod',
+                'Mr. Amit', 'Mr. Rakesh', 'Mrs. Meenakshi', 'Mr. Imran', 'Mr. Mahesh', 'Mr. Sunil'
+            ];
 
             var students = [];
             var stuCounter = 1;
             classes.forEach(function (cls, clsIdx) {
-                var list = studentRosterByClass[cls.id] || [];
-                list.forEach(function (entry, idx) {
+                for (var idx = 0; idx < 10; idx++) {
+                    var globalIdx = clsIdx * 10 + idx;
+                    var rawFirst = firstNames[globalIdx % firstNames.length];
+                    var firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1);
+                    var surname = lastNames[(clsIdx * 3 + idx * 5) % lastNames.length];
+                    var parentFirst = parentPrefixes[(clsIdx * 7 + idx * 3) % parentPrefixes.length];
                     var rollNo = String((clsIdx + 1) * 100 + (idx + 1));
-                    var phoneSuffix = String(10000 + stuCounter * 37).slice(-5);
+                    var phoneSuffix = String(10000 + stuCounter * 53).slice(-5);
+
                     students.push({
                         id: 's' + stuCounter,
                         classId: cls.id,
                         roll: rollNo,
-                        name: entry[0],
-                        parent: entry[1],
-                        phone: '98291' + phoneSuffix
+                        name: firstName + ' ' + surname,
+                        parent: parentFirst + ' ' + surname,
+                        phone: '98292' + phoneSuffix
                     });
                     stuCounter++;
-                });
+                }
             });
 
             var parameters = [
@@ -1406,13 +1427,21 @@
                 {
                     id: 'ptm1',
                     session: session,
-                    title: 'Term 1 PTM - Academic Review',
-                    date: completedDate,
-                    time: '09:00 AM - 01:00 PM',
+                    title: 'Term 1 Orientation & Foundation PTM',
+                    date: completedDate1,
+                    time: '09:00 AM - 12:30 PM',
                     status: 'Completed'
                 },
                 {
                     id: 'ptm2',
+                    session: session,
+                    title: 'Term 1 Assessment Review PTM',
+                    date: completedDate2,
+                    time: '09:00 AM - 01:00 PM',
+                    status: 'Completed'
+                },
+                {
+                    id: 'ptm3',
                     session: session,
                     title: 'Mid-Term Parent Interaction PTM',
                     date: today,
@@ -1420,32 +1449,53 @@
                     status: 'Active'
                 },
                 {
-                    id: 'ptm3',
+                    id: 'ptm4',
                     session: session,
-                    title: 'Pre-Final Academic Review PTM',
-                    date: upcomingDate,
+                    title: 'Pre-Board & Winter Term Review PTM',
+                    date: upcomingDate1,
                     time: '09:00 AM - 01:00 PM',
+                    status: 'Upcoming'
+                },
+                {
+                    id: 'ptm5',
+                    session: session,
+                    title: 'Annual Academic Progress & Final PTM',
+                    date: upcomingDate2,
+                    time: '09:00 AM - 01:30 PM',
                     status: 'Upcoming'
                 }
             ];
 
-            var duties = classes.map(function (cls, idx) {
+            // Assign Staff Duties for Active PTM (ptm3) across all 15 classes + Upcoming PTM (ptm4)
+            var duties = [];
+            var dutyCounter = 1;
+            classes.forEach(function (cls, idx) {
                 var floorLabel = idx < 5 ? 'Ground Floor' : (idx < 10 ? 'First Floor' : 'Second Floor');
                 var roomNo = 101 + idx;
-                return {
-                    id: 'd' + (idx + 1),
+                duties.push({
+                    id: 'd' + (dutyCounter++),
                     session: session,
-                    ptmId: 'ptm2',
+                    ptmId: 'ptm3',
                     classId: cls.id,
                     teacherId: cls.teacherId,
                     room: 'Room ' + roomNo + ', ' + floorLabel
-                };
+                });
+                if (idx < 10) {
+                    var backupTeacher = teachers[(idx + 10) % teachers.length];
+                    duties.push({
+                        id: 'd' + (dutyCounter++),
+                        session: session,
+                        ptmId: 'ptm4',
+                        classId: cls.id,
+                        teacherId: backupTeacher.id,
+                        room: 'Hall ' + (201 + idx) + ', ' + floorLabel
+                    });
+                }
             });
 
             var feedbacks = [];
             var fbSeq = 1;
-            function addSampleFeedback(ptmId, stuId, r1, r2, r3, r4, remarks, timeLabel, dateStr) {
-                var stu = students.find(function (s) { return s.id === stuId; });
+            function addSampleFeedback(ptmId, stu, r1, r2, r3, r4, remarks, timeLabel, dateStr) {
                 if (!stu) return;
                 var cls = classes.find(function (c) { return c.id === stu.classId; });
                 var avg = Number(((r1 + r2 + r3 + r4) / 4).toFixed(1));
@@ -1470,103 +1520,70 @@
                 });
             }
 
-            // Completed PTM feedbacks (35 parents across Nursery to Class XII)
-            addSampleFeedback('ptm1', 's1', 5, 5, 5, 4, 'Very happy with phonics progress and warm classroom atmosphere.', '09:30 AM', completedDate);
-            addSampleFeedback('ptm1', 's2', 5, 4, 5, 5, 'Child loves morning rhymes and creative drawing activities.', '09:42 AM', completedDate);
-            addSampleFeedback('ptm1', 's3', 4, 5, 4, 4, 'Teachers take great care of young learners.', '09:55 AM', completedDate);
-            addSampleFeedback('ptm1', 's6', 4, 5, 4, 5, 'Child enjoys daily activity worksheets and storytelling sessions.', '10:00 AM', completedDate);
-            addSampleFeedback('ptm1', 's7', 5, 5, 5, 4, 'Visible growth in confidence and social interaction.', '10:08 AM', completedDate);
-            addSampleFeedback('ptm1', 's8', 3, 4, 3, 4, 'Needs slight extra encouragement in number recognition.', '10:15 AM', completedDate);
-            addSampleFeedback('ptm1', 's11', 5, 4, 5, 5, 'Strong reading habits developed during Term 1.', '10:18 AM', completedDate);
-            addSampleFeedback('ptm1', 's12', 4, 4, 5, 4, 'Good handwriting practice and neat notebooks.', '10:22 AM', completedDate);
-            addSampleFeedback('ptm1', 's16', 4, 4, 4, 4, 'Good improvement in handwriting and regular homework submission.', '10:25 AM', completedDate);
-            addSampleFeedback('ptm1', 's17', 5, 5, 4, 5, 'Very supportive class teacher and clear diary communication.', '10:30 AM', completedDate);
-            addSampleFeedback('ptm1', 's18', 2, 3, 3, 3, 'Struggling with English dictation; requested extra practice sheets.', '10:34 AM', completedDate);
-            addSampleFeedback('ptm1', 's21', 3, 4, 3, 4, 'Needs extra revision in mental math tables at home.', '10:38 AM', completedDate);
-            addSampleFeedback('ptm1', 's22', 5, 5, 5, 5, 'Consistently attentive and enthusiastic in class.', '10:42 AM', completedDate);
-            addSampleFeedback('ptm1', 's23', 4, 4, 4, 5, 'Good progress in Hindi and EVS.', '10:46 AM', completedDate);
-            addSampleFeedback('ptm1', 's26', 5, 5, 4, 5, 'Excellent participation in science model exhibition.', '10:50 AM', completedDate);
-            addSampleFeedback('ptm1', 's27', 4, 3, 4, 4, 'Would appreciate weekly quiz reminders on the portal.', '10:56 AM', completedDate);
-            addSampleFeedback('ptm1', 's31', 4, 4, 5, 4, 'Teacher shares timely notebook feedback and weekly updates.', '11:05 AM', completedDate);
-            addSampleFeedback('ptm1', 's32', 5, 5, 4, 5, 'Strong analytical improvement in Mathematics.', '11:10 AM', completedDate);
-            addSampleFeedback('ptm1', 's36', 5, 5, 5, 5, 'Outstanding consistency in tests and disciplined behavior.', '11:18 AM', completedDate);
-            addSampleFeedback('ptm1', 's37', 4, 5, 4, 4, 'Happy with balanced focus on academics and sports.', '11:22 AM', completedDate);
-            addSampleFeedback('ptm1', 's38', 3, 3, 3, 4, 'Needs better time management during written exams.', '11:26 AM', completedDate);
-            addSampleFeedback('ptm1', 's41', 4, 3, 4, 4, 'Requesting additional practice sheets before unit tests.', '11:30 AM', completedDate);
-            addSampleFeedback('ptm1', 's42', 2, 3, 2, 3, 'Attention span in class needs closer monitoring and parent follow-up.', '11:38 AM', completedDate);
-            addSampleFeedback('ptm1', 's46', 4, 5, 4, 4, 'Appreciated the detailed subject-wise performance discussion.', '11:45 AM', completedDate);
-            addSampleFeedback('ptm1', 's47', 5, 4, 5, 5, 'Great improvement in Sanskrit and Hindi comprehension.', '11:52 AM', completedDate);
-            addSampleFeedback('ptm1', 's51', 5, 4, 5, 5, 'Computer lab projects and coding basics are very engaging.', '12:00 PM', completedDate);
-            addSampleFeedback('ptm1', 's52', 4, 4, 4, 4, 'Satisfied with overall academic guidance.', '12:06 PM', completedDate);
-            addSampleFeedback('ptm1', 's56', 3, 3, 4, 3, 'Requires extra doubt-clearing support in Physics numericals.', '12:12 PM', completedDate);
-            addSampleFeedback('ptm1', 's57', 5, 5, 5, 4, 'Excellent lab practical guidance and clear test feedback.', '12:18 PM', completedDate);
-            addSampleFeedback('ptm1', 's61', 5, 5, 4, 5, 'Board exam preparation plan and mock schedules are very helpful.', '12:24 PM', completedDate);
-            addSampleFeedback('ptm1', 's62', 4, 4, 5, 4, 'Regular sample paper solving has boosted confidence.', '12:29 PM', completedDate);
-            addSampleFeedback('ptm1', 's66', 4, 4, 5, 4, 'Clear guidance provided for Accountancy and Economics case studies.', '12:35 PM', completedDate);
-            addSampleFeedback('ptm1', 's67', 3, 3, 4, 3, 'Needs extra revision sessions for Business Studies theory.', '12:41 PM', completedDate);
-            addSampleFeedback('ptm1', 's71', 5, 5, 5, 5, 'Very supportive faculty for Class XII board readiness.', '12:48 PM', completedDate);
-            addSampleFeedback('ptm1', 's72', 5, 4, 5, 5, 'Mock test analytics helped identify weak chapters early.', '12:55 PM', completedDate);
+            var remarkBankHigh = [
+                'Very happy with subject clarity and encouraging classroom environment.',
+                'Teacher communicates updates regularly and monitors notebook work well.',
+                'Visible growth in confidence, discipline, and active class participation.',
+                'Excellent balance of academics, lab activities, and co-curricular events.',
+                'Structured test preparation and timely feedback have boosted performance.'
+            ];
+            var remarkBankMod = [
+                'Good overall progress; requested extra revision sheets for Mathematics.',
+                'Satisfied with discipline; needs a bit more writing speed in assessments.',
+                'Appreciated teacher guidance; will monitor daily homework schedule at home.',
+                'Needs weekly quiz reminders to strengthen Science conceptual retention.'
+            ];
+            var remarkBankLow = [
+                'Struggling with recent unit test scores; scheduled remedial practice worksheets.',
+                'Attention span in class needs closer follow-up between parent and teacher.',
+                'Incomplete homework noted twice; agreed on daily diary sign-off.',
+                'Requires extra doubt-clearing support before upcoming term exams.'
+            ];
 
-            // Active PTM feedbacks (44 parents filled across Nursery to Class XII with varied turnout & ratings)
-            // Nursery - A (4/5 = 80%)
-            addSampleFeedback('ptm2', 's1', 5, 5, 5, 5, 'Wonderful improvement in English vocabulary and confidence.', '09:35 AM', today);
-            addSampleFeedback('ptm2', 's2', 4, 5, 4, 5, 'Regular updates from the class teacher are appreciated.', '09:42 AM', today);
-            addSampleFeedback('ptm2', 's3', 5, 4, 5, 4, 'Child enjoys activity-based learning and school routines.', '09:48 AM', today);
-            addSampleFeedback('ptm2', 's4', 4, 4, 5, 5, 'Very warm and safe environment for Nursery students.', '09:54 AM', today);
-            // LKG - A (4/5 = 80%)
-            addSampleFeedback('ptm2', 's6', 5, 4, 5, 4, 'Child is eager to attend school every day.', '09:58 AM', today);
-            addSampleFeedback('ptm2', 's7', 4, 5, 4, 4, 'Noticeable improvement in spoken English and rhymes.', '10:03 AM', today);
-            addSampleFeedback('ptm2', 's8', 3, 4, 3, 4, 'Needs more pencil grip and cursive writing practice.', '10:08 AM', today);
-            addSampleFeedback('ptm2', 's9', 5, 5, 5, 5, 'Extremely happy with teacher patience and personal care.', '10:12 AM', today);
-            // UKG - A (3/5 = 60%)
-            addSampleFeedback('ptm2', 's11', 4, 4, 5, 4, 'Good command over Hindi and English reading.', '10:15 AM', today);
-            addSampleFeedback('ptm2', 's12', 5, 5, 4, 5, 'Ready for Class I transition; strong foundation built.', '10:19 AM', today);
-            addSampleFeedback('ptm2', 's13', 3, 3, 4, 3, 'Requested extra sight-word flashcards for home revision.', '10:23 AM', today);
-            // Class I - A (3/5 = 60%)
-            addSampleFeedback('ptm2', 's16', 5, 5, 4, 5, 'Noticeable improvement in EVS project work.', '10:26 AM', today);
-            addSampleFeedback('ptm2', 's17', 4, 4, 5, 4, 'Good discipline and neat classwork notebooks.', '10:30 AM', today);
-            addSampleFeedback('ptm2', 's18', 2, 3, 3, 3, 'Needs remedial support in basic addition and reading fluency.', '10:34 AM', today);
-            // Class II - A (4/5 = 80%)
-            addSampleFeedback('ptm2', 's21', 3, 3, 3, 4, 'Needs extra practice worksheets in Mathematics fractions.', '10:38 AM', today);
-            addSampleFeedback('ptm2', 's22', 5, 4, 5, 5, 'Very polite, attentive, and doing well in class assessments.', '10:42 AM', today);
-            addSampleFeedback('ptm2', 's23', 4, 5, 4, 5, 'Creative storytelling and grammar exercises are very effective.', '10:46 AM', today);
-            addSampleFeedback('ptm2', 's24', 5, 5, 5, 4, 'Happy with regular weekly assessment feedback.', '10:50 AM', today);
-            // Class III - A (2/5 = 40%)
-            addSampleFeedback('ptm2', 's26', 4, 5, 4, 4, 'Happy with disciplined classroom environment.', '10:54 AM', today);
-            addSampleFeedback('ptm2', 's27', 3, 4, 3, 3, 'Requires closer follow-up on Social Studies map work.', '10:58 AM', today);
-            // Class IV - A (3/5 = 60%)
-            addSampleFeedback('ptm2', 's31', 5, 5, 5, 4, 'Consistent performance across all subjects.', '11:02 AM', today);
-            addSampleFeedback('ptm2', 's32', 4, 4, 4, 5, 'Great improvement in science diagrams and lab curiosity.', '11:06 AM', today);
-            addSampleFeedback('ptm2', 's33', 2, 2, 3, 3, 'Frequent incomplete homework; parent agreed on daily check-in.', '11:10 AM', today);
-            // Class V - A (4/5 = 80%)
-            addSampleFeedback('ptm2', 's36', 4, 4, 4, 5, 'Active participation in sports and inter-house quizzes.', '11:14 AM', today);
-            addSampleFeedback('ptm2', 's37', 5, 5, 5, 5, 'Top scorer in Science and English; very well guided.', '11:18 AM', today);
-            addSampleFeedback('ptm2', 's38', 4, 5, 4, 4, 'Good improvement in presentation skills and group projects.', '11:22 AM', today);
-            addSampleFeedback('ptm2', 's39', 3, 4, 4, 3, 'Needs more speed in Mathematics word problems.', '11:26 AM', today);
-            // Class VI - A (2/5 = 40%)
-            addSampleFeedback('ptm2', 's41', 3, 3, 3, 3, 'Requested follow-up session to improve Science test scores.', '11:30 AM', today);
-            addSampleFeedback('ptm2', 's42', 2, 3, 2, 3, 'Needs coordinator counseling for classroom focus and punctuality.', '11:35 AM', today);
-            // Class VII - A (1/5 = 20%)
-            addSampleFeedback('ptm2', 's46', 5, 4, 5, 4, 'Very satisfied with Hindi grammar improvement.', '11:40 AM', today);
-            // Class VIII - A (3/5 = 60%)
-            addSampleFeedback('ptm2', 's51', 5, 5, 4, 5, 'Strong grasp of Computer Science and Mathematics concepts.', '11:45 AM', today);
-            addSampleFeedback('ptm2', 's52', 4, 4, 5, 4, 'Improved scores in mid-term assessments across all subjects.', '11:50 AM', today);
-            addSampleFeedback('ptm2', 's53', 3, 3, 4, 3, 'Needs extra guidance in Algebra factorization.', '11:54 AM', today);
-            // Class IX - A (2/5 = 40%)
-            addSampleFeedback('ptm2', 's56', 4, 4, 5, 4, 'Good progress in Physics practicals since last PTM.', '11:58 AM', today);
-            addSampleFeedback('ptm2', 's57', 2, 3, 3, 2, 'Low score in Mathematics; scheduled remedial evening worksheets.', '12:03 PM', today);
-            // Class X - A (4/5 = 80%)
-            addSampleFeedback('ptm2', 's61', 5, 5, 5, 5, 'Pre-board revision plan is structured and reassuring.', '12:08 PM', today);
-            addSampleFeedback('ptm2', 's62', 3, 4, 3, 3, 'Needs closer monitoring for Chemistry organic equations.', '12:12 PM', today);
-            addSampleFeedback('ptm2', 's63', 5, 4, 5, 5, 'Mock exam answer-sheet review helped boost board readiness.', '12:16 PM', today);
-            addSampleFeedback('ptm2', 's64', 4, 5, 4, 4, 'Teachers are very approachable for extra doubt-solving.', '12:20 PM', today);
-            // Class XI - A (1/5 = 20%)
-            addSampleFeedback('ptm2', 's66', 4, 5, 4, 5, 'Appreciated the extra problem-solving sessions in Accountancy.', '12:25 PM', today);
-            // Class XII - A (4/5 = 80%)
-            addSampleFeedback('ptm2', 's71', 5, 5, 5, 5, 'Excellent mentorship and mock test analysis for Class XII.', '12:30 PM', today);
-            addSampleFeedback('ptm2', 's72', 4, 4, 5, 4, 'Focused preparation for upcoming final board exams.', '12:36 PM', today);
-            addSampleFeedback('ptm2', 's73', 5, 5, 4, 5, 'Career counseling and sample paper drills are outstanding.', '12:42 PM', today);
-            addSampleFeedback('ptm2', 's74', 3, 4, 4, 3, 'Needs extra timed writing practice in Economics.', '12:48 PM', today);
+            // Class-wise turnout counts (out of 10 students per class) to create rich heatmap variation
+            var ptm1TurnoutPerClass = [7, 6, 6, 5, 7, 5, 6, 5, 4, 5, 6, 5, 6, 5, 7]; // 85 feedbacks
+            var ptm2TurnoutPerClass = [8, 7, 7, 6, 8, 6, 7, 6, 5, 6, 7, 6, 8, 5, 8]; // 100 feedbacks
+            var ptm3TurnoutPerClass = [9, 8, 7, 6, 8, 4, 7, 8, 4, 3, 6, 5, 8, 3, 8]; // 92 feedbacks (Active PTM)
+
+            function seedPtmFeedbacks(ptmId, dateStr, countsArr, seedOffset) {
+                classes.forEach(function (cls, clsIdx) {
+                    var clsStudents = students.filter(function (s) { return s.classId === cls.id; });
+                    var count = Math.min(countsArr[clsIdx] || 5, clsStudents.length);
+                    for (var i = 0; i < count; i++) {
+                        var stu = clsStudents[i];
+                        var pattern = (clsIdx * 3 + i * 2 + seedOffset) % 10;
+                        var r1, r2, r3, r4, remark;
+                        if (pattern <= 5) {
+                            r1 = 5 - (pattern % 2);
+                            r2 = 5 - ((pattern + 1) % 2);
+                            r3 = 5;
+                            r4 = 4 + (pattern % 2);
+                            remark = remarkBankHigh[(clsIdx + i + seedOffset) % remarkBankHigh.length];
+                        } else if (pattern <= 8) {
+                            r1 = 3;
+                            r2 = 4;
+                            r3 = 3 + (pattern % 2);
+                            r4 = 3;
+                            remark = remarkBankMod[(clsIdx + i + seedOffset) % remarkBankMod.length];
+                        } else {
+                            r1 = 2;
+                            r2 = 3;
+                            r3 = 2 + (i % 2);
+                            r4 = 3;
+                            remark = remarkBankLow[(clsIdx + i + seedOffset) % remarkBankLow.length];
+                        }
+                        var hour = 9 + Math.floor((i * 22) / 60);
+                        var min = String((15 + i * 19 + clsIdx * 3) % 60).padStart(2, '0');
+                        var ampm = hour >= 12 ? 'PM' : 'AM';
+                        var displayHour = String(hour > 12 ? hour - 12 : hour).padStart(2, '0');
+                        addSampleFeedback(ptmId, stu, r1, r2, r3, r4, remark, displayHour + ':' + min + ' ' + ampm, dateStr);
+                    }
+                });
+            }
+
+            seedPtmFeedbacks('ptm1', completedDate1, ptm1TurnoutPerClass, 1);
+            seedPtmFeedbacks('ptm2', completedDate2, ptm2TurnoutPerClass, 3);
+            seedPtmFeedbacks('ptm3', today, ptm3TurnoutPerClass, 5);
 
             return {
                 currentSession: session,
@@ -1607,13 +1624,12 @@
         // ==================== PTM DATE & STATUS RULES ====================
         // 1. Past-date PTMs (date < today) are automatically locked as Completed.
         // 2. Only PTMs scheduled for today (date === today) can be Active.
-        // 3. Max one Active PTM per session.
+        // 3. Multiple PTMs scheduled on today's date can be Active together simultaneously.
         function normalizePastPtms(notifyIfAutoCompleted) {
             if (!appState || !Array.isArray(appState.ptms)) return false;
             var today = getTodayStr();
             var changed = false;
             var autoCompletedTitles = [];
-            var activeSeenBySession = {};
 
             appState.ptms.forEach(function (p) {
                 if (p.date < today) {
@@ -1628,13 +1644,6 @@
                     if (p.status === 'Active') {
                         p.status = 'Upcoming';
                         changed = true;
-                    }
-                } else if (p.date === today && p.status === 'Active') {
-                    if (activeSeenBySession[p.session]) {
-                        p.status = 'Upcoming';
-                        changed = true;
-                    } else {
-                        activeSeenBySession[p.session] = true;
                     }
                 }
             });
@@ -1680,49 +1689,83 @@
             });
         }
 
-        // ==================== AUTHENTICATION ====================
+        function getDutyEligibleSessionPtms() {
+            return getSessionPtms().filter(function (p) {
+                return p.status === 'Active' || p.status === 'Upcoming';
+            }).sort(function (a, b) {
+                if (a.status === 'Active' && b.status !== 'Active') return -1;
+                if (a.status !== 'Active' && b.status === 'Active') return 1;
+                return a.date.localeCompare(b.date);
+            });
+        }
+
+        function formatPtmOptionLabel(ptm, list) {
+            var sameDateCount = (list || []).filter(function (x) { return x.date === ptm.date; }).length;
+            var datePart = sameDateCount > 1 && ptm.time ? (ptm.date + ' • ' + ptm.time) : ptm.date;
+            return ptm.title + ' (' + datePart + ') [' + ptm.status + ']';
+        }
+
+        // ==================== AUTHENTICATION & NAVIGATION ====================
         function quickFillLogin() {
-            document.getElementById('loginUser').value = 'admin';
-            document.getElementById('loginPass').value = '1234';
-            doLogin('admin', '1234');
+            var userEl = document.getElementById('loginUser');
+            var passEl = document.getElementById('loginPass');
+            if (userEl) userEl.value = 'admin';
+            if (passEl) passEl.value = '1234';
+            completeLogin();
         }
 
         function handleLoginSubmit(e) {
-            e.preventDefault();
-            var u = document.getElementById('loginUser').value.trim();
-            var p = document.getElementById('loginPass').value.trim();
-            doLogin(u, p);
+            if (e && e.preventDefault) e.preventDefault();
+            var user = (document.getElementById('loginUser').value || '').trim().toLowerCase();
+            var pass = (document.getElementById('loginPass').value || '').trim();
+            var errBox = document.getElementById('loginErrorBox');
+
+            if (user === 'admin' && pass === '1234') {
+                if (errBox) errBox.classList.add('hidden');
+                completeLogin();
+            } else {
+                if (errBox) errBox.classList.remove('hidden');
+            }
         }
 
-        function doLogin(username, password) {
-            var errBox = document.getElementById('loginErrorBox');
-            if (username === 'admin' && password === '1234') {
-                errBox.classList.add('hidden');
-                try {
-                    localStorage.setItem(AUTH_KEY, '1');
-                } catch (e) {}
-                selectedDashPtmId = '';
-                document.getElementById('loginScreen').classList.add('hidden');
-                document.getElementById('appShell').classList.remove('hidden');
-                normalizePastPtms(false);
-                refreshEntireUI();
-                initSignaturePad();
-                showToast('Welcome back, Coordinator!');
-            } else {
-                errBox.classList.remove('hidden');
-            }
+        function completeLogin() {
+            try {
+                localStorage.setItem(AUTH_KEY, '1');
+            } catch (err) {}
+            selectedDashPtmId = '';
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            normalizePastPtms(true);
+            refreshEntireUI();
+            initSignaturePad();
+            showToast('Welcome to JDIS PTM Suite!');
         }
 
         function doLogout() {
             try {
                 localStorage.removeItem(AUTH_KEY);
-            } catch (e) {}
+            } catch (err) {}
+            closeSidebar();
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('loginScreen').classList.remove('hidden');
-            closeSidebar();
+            var errBox = document.getElementById('loginErrorBox');
+            if (errBox) errBox.classList.add('hidden');
         }
 
-        // ==================== NAVIGATION & SIDEBAR ====================
+        function openSidebar() {
+            var drawer = document.getElementById('sidebarDrawer');
+            var backdrop = document.getElementById('sidebarBackdrop');
+            if (drawer) drawer.classList.remove('-translate-x-full');
+            if (backdrop) backdrop.classList.remove('hidden');
+        }
+
+        function closeSidebar() {
+            var drawer = document.getElementById('sidebarDrawer');
+            var backdrop = document.getElementById('sidebarBackdrop');
+            if (drawer) drawer.classList.add('-translate-x-full');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+
         var SECTION_TITLES = {
             dashboardSection: 'Dashboard & Reports',
             schedulePtmSection: 'Schedule a PTM',
@@ -1736,89 +1779,212 @@
             settingsSection: 'Backup & Settings'
         };
 
-        function openSidebar() {
-            document.getElementById('sidebarDrawer').classList.remove('-translate-x-full');
-            document.getElementById('sidebarBackdrop').classList.remove('hidden');
-        }
-
-        function closeSidebar() {
-            document.getElementById('sidebarDrawer').classList.add('-translate-x-full');
-            document.getElementById('sidebarBackdrop').classList.add('hidden');
-        }
-
         function switchSection(sectionId) {
             normalizePastPtms(true);
-            if (sectionId === 'dashboardSection') {
-                selectedDashPtmId = '';
-            }
-            document.querySelectorAll('.section-view').forEach(function (sec) {
-                sec.classList.remove('active');
-            });
-            var target = document.getElementById(sectionId);
-            if (target) target.classList.add('active');
 
-            document.querySelectorAll('.nav-item').forEach(function (btn) {
+            var sections = document.querySelectorAll('.section-view');
+            sections.forEach(function (sec) {
+                sec.classList.toggle('active', sec.id === sectionId);
+            });
+
+            var navBtns = document.querySelectorAll('.nav-item');
+            navBtns.forEach(function (btn) {
                 btn.classList.toggle('active', btn.getAttribute('data-section') === sectionId);
             });
 
-            document.getElementById('topPageTitle').textContent = SECTION_TITLES[sectionId] || 'JDIS PTM Suite';
+            var titleEl = document.getElementById('topPageTitle');
+            if (titleEl) {
+                titleEl.textContent = SECTION_TITLES[sectionId] || 'JDIS PTM Suite';
+            }
+
+            if (sectionId === 'dashboardSection') {
+                selectedDashPtmId = '';
+            }
+
             closeSidebar();
             refreshEntireUI();
+
             if (sectionId === 'feedbackFormSection') {
                 setTimeout(resizeSignatureCanvas, 60);
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== SESSION MANAGEMENT ====================
-        function renderSessionDropdown() {
-            var sel = document.getElementById('globalSessionSelect');
-            if (!sel) return;
-            sel.innerHTML = appState.sessions.map(function (s) {
-                return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
-            }).join('');
-            sel.value = appState.currentSession;
-        }
-
-        function onSessionChange(newSession) {
-            appState.currentSession = newSession;
-            selectedDashPtmId = '';
-            saveState();
-            refreshEntireUI();
-            showToast('Switched to session ' + newSession);
-        }
-
+        // ==================== ACADEMIC SESSION MANAGEMENT ====================
         function openNewSessionModal() {
-            document.getElementById('newSessionNameInput').value = '';
+            var input = document.getElementById('newSessionNameInput');
+            if (input) input.value = '';
             var modal = document.getElementById('newSessionModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function handleCreateSession(e) {
             e.preventDefault();
-            var val = document.getElementById('newSessionNameInput').value.trim();
-            if (!val) return;
-            if (appState.sessions.indexOf(val) === -1) {
-                appState.sessions.push(val);
+            var name = (document.getElementById('newSessionNameInput').value || '').trim();
+            if (!name) return;
+
+            if (appState.sessions.indexOf(name) === -1) {
+                appState.sessions.push(name);
             }
-            appState.currentSession = val;
+            appState.currentSession = name;
             selectedDashPtmId = '';
             saveState();
             closeModal('newSessionModal');
             refreshEntireUI();
-            showToast('Session ' + val + ' created and selected.');
+            showToast('Switched to session ' + name + '.');
         }
 
-        // ==================== DROPDOWNS SYNCHRONIZATION ====================
-        function syncAllDropdowns() {
-            renderSessionDropdown();
+        function onSessionChange(sessionName) {
+            if (!sessionName) return;
+            appState.currentSession = sessionName;
+            selectedDashPtmId = '';
+            saveState();
+            refreshEntireUI();
+            showToast('Academic session switched to ' + sessionName + '.');
+        }
 
+        // ==================== DROPDOWN SYNCHRONIZATION ====================
+        function syncAllDropdowns() {
+            // 1. Global Session Selector
+            var sessSel = document.getElementById('globalSessionSelect');
+            if (sessSel) {
+                sessSel.innerHTML = appState.sessions.map(function (s) {
+                    return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
+                }).join('');
+                sessSel.value = appState.currentSession;
+            }
+
+            var sessionPtms = getSessionPtms().slice().sort(function (a, b) {
+                if (a.status === 'Active' && b.status !== 'Active') return -1;
+                if (a.status !== 'Active' && b.status === 'Active') return 1;
+                return b.date.localeCompare(a.date);
+            });
+
+            // 2. Dashboard PTM Selector (Always defaults to "-- Select a PTM --")
+            var dashPtmSel = document.getElementById('dashReportPtmSelect');
+            if (dashPtmSel) {
+                var dashOpts = '<option value="">-- Select a PTM --</option>' + sessionPtms.map(function (p) {
+                    return '<option value="' + esc(p.id) + '">' + esc(formatPtmOptionLabel(p, sessionPtms)) + '</option>';
+                }).join('');
+                dashPtmSel.innerHTML = dashOpts;
+                if (selectedDashPtmId && sessionPtms.some(function (p) { return p.id === selectedDashPtmId; })) {
+                    dashPtmSel.value = selectedDashPtmId;
+                } else {
+                    selectedDashPtmId = '';
+                    dashPtmSel.value = '';
+                }
+            }
+
+            // 3. Staff Duty for PTM: Show all Active (same-date) and Upcoming PTMs (exclude Completed)
+            var dutyPtms = getDutyEligibleSessionPtms();
+            var dutyPtmEl = document.getElementById('dutyPtmSelect');
+            var noDutyNotice = document.getElementById('noActivePtmDutyNotice');
+            var dutyForm = document.getElementById('staffDutyForm');
+            if (dutyPtmEl) {
+                var prevDutyPtm = dutyPtmEl.value;
+                if (dutyPtms.length === 0) {
+                    dutyPtmEl.innerHTML = '<option value="">No Active or Upcoming PTM</option>';
+                    if (noDutyNotice) noDutyNotice.classList.remove('hidden');
+                    if (dutyForm) dutyForm.classList.add('opacity-50', 'pointer-events-none');
+                } else {
+                    dutyPtmEl.innerHTML = dutyPtms.map(function (p) {
+                        return '<option value="' + esc(p.id) + '">' + esc(formatPtmOptionLabel(p, dutyPtms)) + '</option>';
+                    }).join('');
+                    if (prevDutyPtm && dutyPtms.some(function (p) { return p.id === prevDutyPtm; })) {
+                        dutyPtmEl.value = prevDutyPtm;
+                    } else {
+                        var activeDutyPtm = dutyPtms.find(function (p) { return p.status === 'Active'; });
+                        dutyPtmEl.value = activeDutyPtm ? activeDutyPtm.id : dutyPtms[0].id;
+                    }
+                    if (noDutyNotice) noDutyNotice.classList.add('hidden');
+                    if (dutyForm) dutyForm.classList.remove('opacity-50', 'pointer-events-none');
+                }
+            }
+
+            // 4. Parent Feedback Form: Show ALL same-date Active PTMs
+            var activePtms = getActiveSessionPtms();
+            var fbPtmEl = document.getElementById('fbPtmSelect');
+            var fbCountBadge = document.getElementById('fbActiveCountBadge');
+            var noFbNotice = document.getElementById('noActivePtmFeedbackNotice');
+            var fbForm = document.getElementById('parentFeedbackForm');
+            if (fbPtmEl) {
+                var prevFbPtm = fbPtmEl.value;
+                if (activePtms.length === 0) {
+                    fbPtmEl.innerHTML = '<option value="">No Active PTM</option>';
+                    if (fbCountBadge) fbCountBadge.classList.add('hidden');
+                    if (noFbNotice) noFbNotice.classList.remove('hidden');
+                    if (fbForm) fbForm.classList.add('hidden');
+                } else {
+                    fbPtmEl.innerHTML = activePtms.map(function (p) {
+                        return '<option value="' + esc(p.id) + '">' + esc(formatPtmOptionLabel(p, activePtms)) + '</option>';
+                    }).join('');
+                    if (prevFbPtm && activePtms.some(function (p) { return p.id === prevFbPtm; })) {
+                        fbPtmEl.value = prevFbPtm;
+                    } else {
+                        fbPtmEl.value = activePtms[0].id;
+                    }
+                    if (fbCountBadge) {
+                        fbCountBadge.textContent = activePtms.length + ' Active Today';
+                        fbCountBadge.classList.remove('hidden');
+                    }
+                    if (noFbNotice) noFbNotice.classList.add('hidden');
+                    if (fbForm) fbForm.classList.remove('hidden');
+                }
+            }
+
+            // 5. Feedback Reports: Strictly Completed & All Active PTMs only (exclude Upcoming)
+            var reportPtms = sessionPtms.filter(function (p) {
+                return p.status === 'Completed' || p.status === 'Active';
+            });
+            var logPtmEl = document.getElementById('logPtmFilter');
+            if (logPtmEl) {
+                var prevLogPtm = logPtmEl.value;
+                if (reportPtms.length === 0) {
+                    logPtmEl.innerHTML = '<option value="">No Completed or Active PTMs</option>';
+                } else {
+                    logPtmEl.innerHTML = reportPtms.map(function (p) {
+                        return '<option value="' + esc(p.id) + '">' + esc(formatPtmOptionLabel(p, reportPtms)) + '</option>';
+                    }).join('');
+                    if (prevLogPtm && reportPtms.some(function (p) { return p.id === prevLogPtm; })) {
+                        logPtmEl.value = prevLogPtm;
+                    } else {
+                        var activeRep = reportPtms.find(function (p) { return p.status === 'Active'; });
+                        logPtmEl.value = activeRep ? activeRep.id : reportPtms[0].id;
+                    }
+                }
+            }
+
+            // 6. Class Dropdowns
             var classOpts = appState.classes.map(function (c) {
                 return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
             }).join('');
-            var allClassOpts = '<option value="all">All Classes</option>' + classOpts;
 
-            // Parent Follow-Up Class Filter defaults to "-- Select a Class --"
+            ['dutyClassSelect', 'fbClassSelect', 'newStudentClass'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                var prev = el.value;
+                el.innerHTML = classOpts || '<option value="">No Classes</option>';
+                if (prev && appState.classes.some(function (c) { return c.id === prev; })) {
+                    el.value = prev;
+                }
+            });
+
+            ['dutyFilterClass', 'logClassFilter', 'studentFilterClass'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                var prev = el.value;
+                el.innerHTML = '<option value="all">All Classes</option>' + classOpts;
+                if (prev && (prev === 'all' || appState.classes.some(function (c) { return c.id === prev; }))) {
+                    el.value = prev;
+                } else {
+                    el.value = 'all';
+                }
+            });
+
+            // Parent Follow-Up Class Filter: Defaults to "-- Select a Class --"
             var fuClassEl = document.getElementById('fuClassFilter');
             if (fuClassEl) {
                 var prevFuClass = fuClassEl.value;
@@ -1830,139 +1996,38 @@
                 }
             }
 
-            ['dutyFilterClass', 'logClassFilter', 'studentFilterClass'].forEach(function (id) {
-                var el = document.getElementById(id);
-                if (!el) return;
-                var prev = el.value;
-                el.innerHTML = allClassOpts;
-                if (prev && (prev === 'all' || appState.classes.some(function (c) { return c.id === prev; }))) {
-                    el.value = prev;
-                }
-            });
-
-            ['dutyClassSelect', 'fbClassSelect', 'newStudentClass'].forEach(function (id) {
-                var el = document.getElementById(id);
-                if (!el) return;
-                var prev = el.value;
-                el.innerHTML = classOpts || '<option value="">No Classes Found</option>';
-                if (prev && appState.classes.some(function (c) { return c.id === prev; })) {
-                    el.value = prev;
-                }
-            });
-
+            // 7. Teacher Dropdowns
             var teacherOpts = appState.teachers.map(function (t) {
                 return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>';
             }).join('');
 
-            var fuTeacherEl = document.getElementById('fuTeacherFilter');
-            if (fuTeacherEl) {
-                var prevT = fuTeacherEl.value;
-                fuTeacherEl.innerHTML = '<option value="all">All Teachers</option>' + teacherOpts;
-                if (prevT && (prevT === 'all' || appState.teachers.some(function (t) { return t.id === prevT; }))) {
-                    fuTeacherEl.value = prevT;
-                }
-            }
-
-            ['dutyTeacherSelect', 'fbTeacherSelect'].forEach(function (id) {
+            ['dutyTeacherSelect', 'fbTeacherSelect', 'newClassTeacher'].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (!el) return;
                 var prev = el.value;
-                el.innerHTML = teacherOpts || '<option value="">No Teachers Found</option>';
+                el.innerHTML = teacherOpts || '<option value="">No Teachers</option>';
                 if (prev && appState.teachers.some(function (t) { return t.id === prev; })) {
                     el.value = prev;
                 }
             });
 
-            var newClassTeacherEl = document.getElementById('newClassTeacher');
-            if (newClassTeacherEl) {
-                newClassTeacherEl.innerHTML = '<option value="">-- Optional --</option>' + teacherOpts;
-            }
-
-            // Dashboard PTM dropdown (defaults to "-- Select a PTM --")
-            var sessionPtms = getSessionPtms();
-            var dashOpts = '<option value="">-- Select a PTM --</option>' + sessionPtms.map(function (p) {
-                return '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(p.date) + ') [' + esc(p.status) + ']</option>';
-            }).join('');
-
-            var dashReportEl = document.getElementById('dashReportPtmSelect');
-            if (dashReportEl) {
-                dashReportEl.innerHTML = dashOpts;
-                if (selectedDashPtmId && sessionPtms.some(function (p) { return p.id === selectedDashPtmId; })) {
-                    dashReportEl.value = selectedDashPtmId;
+            var fuTeacherEl = document.getElementById('fuTeacherFilter');
+            if (fuTeacherEl) {
+                var prevFuTeacher = fuTeacherEl.value;
+                fuTeacherEl.innerHTML = '<option value="all">All Teachers</option>' + teacherOpts;
+                if (prevFuTeacher && (prevFuTeacher === 'all' || appState.teachers.some(function (t) { return t.id === prevFuTeacher; }))) {
+                    fuTeacherEl.value = prevFuTeacher;
                 } else {
-                    selectedDashPtmId = '';
-                    dashReportEl.value = '';
-                }
-            }
-
-            // Feedback Reports PTM dropdown: ONLY Completed and Active PTMs (Upcoming excluded)
-            var reportPtms = sessionPtms.filter(function (p) {
-                return p.status === 'Completed' || p.status === 'Active';
-            });
-            var logPtmEl = document.getElementById('logPtmFilter');
-            if (logPtmEl) {
-                var prevLogPtm = logPtmEl.value;
-                if (reportPtms.length === 0) {
-                    logPtmEl.innerHTML = '<option value="">No Completed or Active PTMs</option>';
-                } else {
-                    logPtmEl.innerHTML = '<option value="">-- Select Completed / Active PTM --</option>' + reportPtms.map(function (p) {
-                        return '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(p.date) + ') [' + esc(p.status) + ']</option>';
-                    }).join('');
-                    if (prevLogPtm && reportPtms.some(function (p) { return p.id === prevLogPtm; })) {
-                        logPtmEl.value = prevLogPtm;
-                    } else if (reportPtms.length > 0) {
-                        var activeOne = reportPtms.find(function (p) { return p.status === 'Active'; });
-                        logPtmEl.value = activeOne ? activeOne.id : reportPtms[0].id;
-                    }
-                }
-            }
-
-            // Active-PTM-only dropdowns: Staff Duty for PTM & Parent Feedback Form
-            var activePtms = getActiveSessionPtms();
-            var activeOpts = activePtms.map(function (p) {
-                return '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(p.date) + ') [Active]</option>';
-            }).join('');
-
-            // Staff Duty for PTM enforcement
-            var dutyPtmEl = document.getElementById('dutyPtmSelect');
-            var noDutyNotice = document.getElementById('noActivePtmDutyNotice');
-            var dutyForm = document.getElementById('staffDutyForm');
-            if (dutyPtmEl) {
-                if (activePtms.length === 0) {
-                    dutyPtmEl.innerHTML = '<option value="">No Active PTM (Activate PTM first)</option>';
-                    if (noDutyNotice) noDutyNotice.classList.remove('hidden');
-                    if (dutyForm) dutyForm.classList.add('opacity-50', 'pointer-events-none');
-                } else {
-                    dutyPtmEl.innerHTML = activeOpts;
-                    if (noDutyNotice) noDutyNotice.classList.add('hidden');
-                    if (dutyForm) dutyForm.classList.remove('opacity-50', 'pointer-events-none');
-                }
-            }
-
-            // Parent Feedback Form enforcement
-            var fbPtmEl = document.getElementById('fbPtmSelect');
-            var noFbNotice = document.getElementById('noActivePtmFeedbackNotice');
-            var fbForm = document.getElementById('parentFeedbackForm');
-            if (fbPtmEl) {
-                if (activePtms.length === 0) {
-                    fbPtmEl.innerHTML = '<option value="">No Active PTM (Activate PTM first)</option>';
-                    if (noFbNotice) noFbNotice.classList.remove('hidden');
-                    if (fbForm) fbForm.classList.add('hidden');
-                } else {
-                    fbPtmEl.innerHTML = activeOpts;
-                    if (noFbNotice) noFbNotice.classList.add('hidden');
-                    if (fbForm) fbForm.classList.remove('hidden');
+                    fuTeacherEl.value = 'all';
                 }
             }
         }
 
-        // ==================== DASHBOARD ANALYTICS & FOLLOW-UP ====================
+        // ==================== DASHBOARD & ANALYTICS ====================
         function onDashboardPtmSelect(ptmId) {
-            selectedDashPtmId = ptmId;
+            selectedDashPtmId = ptmId || '';
             var fuClassEl = document.getElementById('fuClassFilter');
-            if (fuClassEl) {
-                fuClassEl.value = '';
-            }
+            if (fuClassEl) fuClassEl.value = '';
             renderDashboard();
         }
 
@@ -1970,323 +2035,323 @@
             var sessionPtms = getSessionPtms();
             var completedCount = sessionPtms.filter(function (p) { return p.status === 'Completed'; }).length;
             var activeCount = sessionPtms.filter(function (p) { return p.status === 'Active'; }).length;
+            var upcomingCount = sessionPtms.filter(function (p) { return p.status === 'Upcoming'; }).length;
 
             document.getElementById('kpiStudents').textContent = appState.students.length;
             document.getElementById('kpiStudentsSub').textContent = 'Enrolled across ' + appState.classes.length + ' active classes';
             document.getElementById('kpiTeachers').textContent = appState.teachers.length;
             document.getElementById('kpiPtms').textContent = completedCount;
-            document.getElementById('kpiPtmsSub').textContent = activeCount + ' Active • ' + sessionPtms.length + ' Total in ' + appState.currentSession;
+            document.getElementById('kpiPtmsSub').textContent = activeCount + ' Active • ' + upcomingCount + ' Upcoming';
             document.getElementById('kpiClasses').textContent = appState.classes.length;
 
-            var promptCard = document.getElementById('dashSelectPromptCard');
-            var workspace = document.getElementById('dashReportWorkspace');
             var titleEl = document.getElementById('dashSelectedPtmTitle');
             var badgeEl = document.getElementById('dashSelectedPtmBadge');
-            var dashReportSel = document.getElementById('dashReportPtmSelect');
-            var selectedPtm = selectedDashPtmId ? sessionPtms.find(function (p) { return p.id === selectedDashPtmId; }) : null;
+            var promptCard = document.getElementById('dashSelectPromptCard');
+            var workspace = document.getElementById('dashReportWorkspace');
+            var activeTodayBar = document.getElementById('dashActiveTodayBar');
 
-            if (!selectedPtm) {
-                selectedDashPtmId = '';
+            // Display quick-select pills for ALL Active PTMs scheduled for today
+            var activeTodayPtms = getActiveSessionPtms();
+            if (activeTodayBar) {
+                if (activeTodayPtms.length > 0) {
+                    activeTodayBar.classList.remove('hidden');
+                    activeTodayBar.innerHTML =
+                        '<span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">Active Today (' + activeTodayPtms.length + '):</span>' +
+                        activeTodayPtms.map(function (p) {
+                            var isSel = selectedDashPtmId === p.id;
+                            var cls = isSel
+                                ? 'bg-[#6c4ff6] text-white border-[#5b3df5] shadow-sm'
+                                : 'bg-[#f8f5ff] text-[#5b3df5] border-[#dcd3ff] hover:bg-[#efeaff]';
+                            var label = p.title + (activeTodayPtms.length > 1 && p.time ? ' (' + p.time + ')' : '');
+                            return '<button type="button" onclick="selectDashActivePtm(\'' + esc(p.id) + '\')" class="px-3 py-1 rounded-full border text-xs font-bold transition ' + cls + '">' + esc(label) + '</button>';
+                        }).join('');
+                } else {
+                    activeTodayBar.classList.add('hidden');
+                    activeTodayBar.innerHTML = '';
+                }
+            }
+
+            var selectedPtm = selectedDashPtmId ? getPtmById(selectedDashPtmId) : null;
+            if (!selectedPtm || selectedPtm.session !== appState.currentSession) {
                 if (titleEl) titleEl.textContent = 'Select a PTM';
                 if (badgeEl) {
                     badgeEl.textContent = '';
                     badgeEl.className = 'badge hidden';
                 }
-                if (dashReportSel) dashReportSel.value = '';
-                promptCard.classList.remove('hidden');
-                workspace.classList.add('hidden');
+                if (promptCard) promptCard.classList.remove('hidden');
+                if (workspace) workspace.classList.add('hidden');
                 return;
             }
-
-            promptCard.classList.add('hidden');
-            workspace.classList.remove('hidden');
 
             if (titleEl) titleEl.textContent = selectedPtm.title + ' (' + selectedPtm.date + ')';
             if (badgeEl) {
                 badgeEl.textContent = selectedPtm.status;
                 badgeEl.className = 'badge ' + getBadgeClassForStatus(selectedPtm.status);
             }
-            if (dashReportSel) dashReportSel.value = selectedPtm.id;
+            if (promptCard) promptCard.classList.add('hidden');
+            if (workspace) workspace.classList.remove('hidden');
 
             var ptmFeedbacks = appState.feedbacks.filter(function (f) {
                 return f.session === appState.currentSession && f.ptmId === selectedPtm.id;
             });
 
             var totalStudents = appState.students.length;
-            var visitedIds = {};
-            ptmFeedbacks.forEach(function (f) { visitedIds[f.studentId] = true; });
-            var attended = Object.keys(visitedIds).length;
-            var pending = Math.max(0, totalStudents - attended);
-            var turnoutPct = totalStudents > 0 ? Math.round((attended / totalStudents) * 100) : 0;
+            var attendedIds = {};
+            ptmFeedbacks.forEach(function (f) { attendedIds[f.studentId] = true; });
+            var attendedCount = Object.keys(attendedIds).length;
+            var pendingCount = Math.max(0, totalStudents - attendedCount);
+            var turnoutPct = totalStudents > 0 ? Math.round((attendedCount / totalStudents) * 100) : 0;
 
-            var avgSatisfaction = 0;
+            var avgRating = 0;
             if (ptmFeedbacks.length > 0) {
-                var sum = ptmFeedbacks.reduce(function (acc, f) { return acc + Number(f.avgRating || 0); }, 0);
-                avgSatisfaction = (sum / ptmFeedbacks.length).toFixed(1);
+                var sumRatings = ptmFeedbacks.reduce(function (acc, f) { return acc + Number(f.avgRating || 0); }, 0);
+                avgRating = sumRatings / ptmFeedbacks.length;
             }
 
-            document.getElementById('dashTurnoutCount').textContent = attended + ' / ' + totalStudents;
+            document.getElementById('dashTurnoutCount').textContent = attendedCount + ' / ' + totalStudents;
             document.getElementById('dashTurnoutPct').textContent = turnoutPct + '% Turnout';
-            document.getElementById('dashPendingCount').textContent = pending;
-            document.getElementById('dashAvgRating').textContent = Number(avgSatisfaction).toFixed(1) + ' / 5.0';
+            document.getElementById('dashPendingCount').textContent = pendingCount;
+            document.getElementById('dashAvgRating').textContent = avgRating.toFixed(1) + ' / 5.0';
 
-            renderDashboardCharts(selectedPtm.id, ptmFeedbacks);
+            renderDashboardCharts(selectedPtm, ptmFeedbacks, attendedCount, pendingCount, turnoutPct, avgRating);
             renderFollowUpTable();
         }
 
-        function renderDashboardCharts(ptmId, ptmFeedbacks) {
+        function renderDashboardCharts(selectedPtm, ptmFeedbacks, attendedCount, pendingCount, turnoutPct, overallAvg) {
+            // ===== 1. Turnout Donut Gauge & Class-Wise Heatmap =====
+            var turnoutGaugePctEl = document.getElementById('turnoutGaugePct');
+            if (turnoutGaugePctEl) turnoutGaugePctEl.textContent = turnoutPct + '%';
+
             var turnoutCanvas = document.getElementById('turnoutChart');
-            var paramCanvas = document.getElementById('parameterChart');
-            if (!turnoutCanvas || !paramCanvas || typeof Chart === 'undefined') return;
-
-            var classStats = appState.classes.map(function (c) {
-                var totalInClass = appState.students.filter(function (s) { return s.classId === c.id; }).length;
-                var visited = ptmFeedbacks.filter(function (f) { return f.classId === c.id; }).length;
-                var pending = Math.max(0, totalInClass - visited);
-                var pct = totalInClass > 0 ? Math.round((visited / totalInClass) * 100) : 0;
-                return {
-                    id: c.id,
-                    name: c.name,
-                    shortName: c.name.replace('Class ', '').replace(' - A', ''),
-                    visited: visited,
-                    pending: pending,
-                    total: totalInClass,
-                    pct: pct
-                };
-            });
-
-            var totalStudents = appState.students.length;
-            var totalVisited = ptmFeedbacks.length;
-            var totalPending = Math.max(0, totalStudents - totalVisited);
-            var overallPct = totalStudents > 0 ? Math.round((totalVisited / totalStudents) * 100) : 0;
-
-            var gaugePctEl = document.getElementById('turnoutGaugePct');
-            if (gaugePctEl) gaugePctEl.textContent = overallPct + '%';
-
-            // Analytical Tool 1A: Overall Attendance Donut Gauge
-            if (turnoutChartInstance) turnoutChartInstance.destroy();
-            turnoutChartInstance = new Chart(turnoutCanvas, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Parents Visited', 'Pending Visits'],
-                    datasets: [{
-                        data: totalStudents > 0 ? [totalVisited, totalPending] : [0, 1],
-                        backgroundColor: ['#6c47ff', '#e7e0ff'],
-                        borderColor: '#ffffff',
-                        borderWidth: 3,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '72%',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function (ctx) {
-                                    return ctx.label + ': ' + ctx.raw + ' student' + (ctx.raw === 1 ? '' : 's');
-                                }
+            if (turnoutCanvas && typeof Chart !== 'undefined') {
+                if (turnoutChartInstance) {
+                    turnoutChartInstance.destroy();
+                }
+                turnoutChartInstance = new Chart(turnoutCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Visited', 'Pending'],
+                        datasets: [{
+                            data: [attendedCount, pendingCount > 0 ? pendingCount : (attendedCount === 0 ? 1 : 0)],
+                            backgroundColor: ['#ec388c', '#ede4eb'],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '72%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: attendedCount > 0 || pendingCount > 0
                             }
                         }
                     }
-                }
+                });
+            }
+
+            var classMetrics = appState.classes.map(function (cls) {
+                var stuList = appState.students.filter(function (s) { return s.classId === cls.id; });
+                var visitedMap = {};
+                ptmFeedbacks.forEach(function (f) {
+                    if (f.classId === cls.id) visitedMap[f.studentId] = true;
+                });
+                var visited = Object.keys(visitedMap).length;
+                var total = stuList.length;
+                var pct = total > 0 ? Math.round((visited / total) * 100) : 0;
+                return { id: cls.id, name: cls.name, visited: visited, total: total, pct: pct };
             });
 
-            // Turnout Insight Strip beside Donut Gauge
             var insightStrip = document.getElementById('turnoutInsightStrip');
-            if (insightStrip && classStats.length > 0) {
-                var sortedDesc = classStats.slice().sort(function (a, b) { return b.pct - a.pct; });
-                var bestCls = sortedDesc[0];
-                var lowestCls = sortedDesc[sortedDesc.length - 1];
-                var activeClassesCount = classStats.filter(function (c) { return c.visited > 0; }).length;
+            if (insightStrip) {
+                var sortedDesc = classMetrics.slice().sort(function (a, b) { return b.pct - a.pct; });
+                var topCls = sortedDesc[0];
+                var lowCls = sortedDesc[sortedDesc.length - 1];
                 insightStrip.innerHTML =
-                    '<div class="rounded-xl bg-white border border-[#ede6e3] px-3 py-2 flex items-center justify-between gap-2">' +
-                    '<span class="text-[11px] font-bold text-slate-500">Top Class</span>' +
-                    '<span class="text-xs font-extrabold text-[#6c47ff] truncate">' + esc(bestCls.name) + ' (' + bestCls.pct + '%)</span>' +
+                    '<div class="p-2.5 rounded-xl bg-[#f4f0ff] border border-[#e4dcff]">' +
+                    '<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#6c47ff]">Highest Turnout</div>' +
+                    '<div class="text-xs font-extrabold text-slate-900 mt-0.5">' + esc(topCls ? topCls.name + ' (' + topCls.pct + '%)' : 'N/A') + '</div>' +
                     '</div>' +
-                    '<div class="rounded-xl bg-white border border-[#ede6e3] px-3 py-2 flex items-center justify-between gap-2">' +
-                    '<span class="text-[11px] font-bold text-slate-500">Lowest Class</span>' +
-                    '<span class="text-xs font-extrabold text-amber-700 truncate">' + esc(lowestCls.name) + ' (' + lowestCls.pct + '%)</span>' +
-                    '</div>' +
-                    '<div class="rounded-xl bg-white border border-[#ede6e3] px-3 py-2 flex items-center justify-between gap-2">' +
-                    '<span class="text-[11px] font-bold text-slate-500">Classes Reporting</span>' +
-                    '<span class="text-xs font-extrabold text-emerald-700">' + activeClassesCount + ' / ' + classStats.length + '</span>' +
+                    '<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">' +
+                    '<div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Needs Focus</div>' +
+                    '<div class="text-xs font-extrabold text-slate-900 mt-0.5">' + esc(lowCls ? lowCls.name + ' (' + lowCls.pct + '%)' : 'N/A') + '</div>' +
                     '</div>';
             }
 
-            // Analytical Tool 1B: Interactive Class-Wise Turnout Heatmap Grid
             var heatmapGrid = document.getElementById('turnoutHeatmapGrid');
             if (heatmapGrid) {
-                heatmapGrid.innerHTML = classStats.map(function (st) {
+                heatmapGrid.innerHTML = classMetrics.map(function (m) {
                     var tileStyle = 'bg-slate-100 border-slate-200 text-slate-600';
-                    if (st.pct >= 75) {
-                        tileStyle = 'bg-emerald-500 border-emerald-600 text-white';
-                    } else if (st.pct >= 40) {
-                        tileStyle = 'bg-[#7352ff] border-[#5c38eb] text-white';
-                    } else if (st.pct > 0) {
-                        tileStyle = 'bg-amber-100 border-amber-300 text-amber-900';
+                    if (m.pct >= 75) {
+                        tileStyle = 'bg-[#e11d74] border-[#c81866] text-white';
+                    } else if (m.pct >= 40) {
+                        tileStyle = 'bg-[#6c4ff6] border-[#5b3df5] text-white';
+                    } else if (m.pct > 0) {
+                        tileStyle = 'bg-amber-200 border-amber-300 text-amber-950';
                     }
-                    return '<button type="button" onclick="inspectClassFromHeatmap(\'' + esc(st.id) + '\')" class="rounded-xl border p-2 text-center transition hover:scale-[1.03] active:scale-[0.98] ' + tileStyle + '" title="' + esc(st.name) + ': ' + st.visited + '/' + st.total + ' visited (' + st.pct + '%)">' +
-                        '<div class="text-[10px] font-bold truncate opacity-90">' + esc(st.shortName) + '</div>' +
-                        '<div class="text-sm font-extrabold leading-tight mt-0.5">' + st.pct + '%</div>' +
-                        '<div class="text-[10px] font-semibold opacity-80">' + st.visited + '/' + st.total + '</div>' +
+                    var shortLabel = m.name.replace('Class ', '').replace(' - A', '');
+                    return '<button type="button" onclick="jumpToClassFollowUp(\'' + esc(m.id) + '\')" title="' + esc(m.name) + ': ' + m.visited + '/' + m.total + ' visited (' + m.pct + '%)" class="p-2 rounded-xl border text-left transition hover:scale-[1.03] ' + tileStyle + '">' +
+                        '<div class="text-[11px] font-extrabold truncate">' + esc(shortLabel) + '</div>' +
+                        '<div class="text-[10px] font-bold opacity-90 mt-0.5">' + m.visited + '/' + m.total + ' (' + m.pct + '%)</div>' +
                         '</button>';
                 }).join('');
             }
 
-            // Analytical Tool 2A: Satisfaction Rating Distribution Semi-Donut Gauge
-            var highCount = ptmFeedbacks.filter(function (f) { return Number(f.avgRating || 0) >= 4.0; }).length;
-            var modCount = ptmFeedbacks.filter(function (f) { var r = Number(f.avgRating || 0); return r >= 3.0 && r < 4.0; }).length;
-            var lowCount = ptmFeedbacks.filter(function (f) { return Number(f.avgRating || 0) < 3.0; }).length;
-            var overallAvg = ptmFeedbacks.length > 0
-                ? (ptmFeedbacks.reduce(function (acc, f) { return acc + Number(f.avgRating || 0); }, 0) / ptmFeedbacks.length)
-                : 0;
+            // ===== 2. Satisfaction Semi-Donut Gauge & Parameter Performance Meters =====
+            var highCnt = 0;
+            var modCnt = 0;
+            var lowCnt = 0;
+            ptmFeedbacks.forEach(function (f) {
+                var r = Number(f.avgRating || 0);
+                if (r >= 4.0) highCnt++;
+                else if (r >= 3.0) modCnt++;
+                else lowCnt++;
+            });
 
-            var gaugeScoreEl = document.getElementById('satisfactionGaugeScore');
-            if (gaugeScoreEl) gaugeScoreEl.textContent = overallAvg.toFixed(1);
+            var satScoreEl = document.getElementById('satisfactionGaugeScore');
+            if (satScoreEl) satScoreEl.textContent = overallAvg.toFixed(1);
 
-            if (parameterChartInstance) parameterChartInstance.destroy();
-            var hasRatings = ptmFeedbacks.length > 0;
-            parameterChartInstance = new Chart(paramCanvas, {
-                type: 'doughnut',
-                data: {
-                    labels: ['High (4.0-5.0)', 'Moderate (3.0-3.9)', 'Needs Attention (<3.0)'],
-                    datasets: [{
-                        data: hasRatings ? [highCount, modCount, lowCount] : [0, 0, 1],
-                        backgroundColor: hasRatings ? ['#10b981', '#f59e0b', '#f43f5e'] : ['#e5dfe3', '#e5dfe3', '#e5dfe3'],
-                        borderColor: '#ffffff',
-                        borderWidth: 3,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    rotation: -90,
-                    circumference: 180,
-                    cutout: '72%',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            enabled: hasRatings,
-                            callbacks: {
-                                label: function (ctx) {
-                                    var pct = ptmFeedbacks.length > 0 ? Math.round((ctx.raw / ptmFeedbacks.length) * 100) : 0;
-                                    return ctx.label + ': ' + ctx.raw + ' (' + pct + '%)';
-                                }
-                            }
+            var paramCanvas = document.getElementById('parameterChart');
+            if (paramCanvas && typeof Chart !== 'undefined') {
+                if (parameterChartInstance) {
+                    parameterChartInstance.destroy();
+                }
+                var hasRatings = ptmFeedbacks.length > 0;
+                parameterChartInstance = new Chart(paramCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: hasRatings ? ['High (4-5)', 'Moderate (3-3.9)', 'Needs Attention (<3)'] : ['No Data'],
+                        datasets: [{
+                            data: hasRatings ? [highCnt, modCnt, lowCnt] : [1],
+                            backgroundColor: hasRatings ? ['#22c55e', '#f59e0b', '#ec388c'] : ['#e5e7eb'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        rotation: -90,
+                        circumference: 180,
+                        cutout: '72%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { enabled: hasRatings }
                         }
                     }
-                }
-            });
+                });
+            }
 
             var tierChips = document.getElementById('satisfactionTierChips');
             if (tierChips) {
                 tierChips.innerHTML =
-                    '<div class="rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-2 text-center">' +
-                    '<div class="text-[10px] font-bold text-emerald-700">High (4-5★)</div>' +
-                    '<div class="text-sm font-extrabold text-emerald-900 mt-0.5">' + highCount + '</div>' +
+                    '<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-center">' +
+                    '<div class="text-sm font-extrabold text-emerald-700">' + highCnt + '</div>' +
+                    '<div class="text-[10px] font-bold text-emerald-600">High (4-5)</div>' +
                     '</div>' +
-                    '<div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-center">' +
-                    '<div class="text-[10px] font-bold text-amber-700">Moderate</div>' +
-                    '<div class="text-sm font-extrabold text-amber-900 mt-0.5">' + modCount + '</div>' +
+                    '<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-center">' +
+                    '<div class="text-sm font-extrabold text-amber-700">' + modCnt + '</div>' +
+                    '<div class="text-[10px] font-bold text-amber-600">Moderate</div>' +
                     '</div>' +
-                    '<div class="rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-2 text-center">' +
-                    '<div class="text-[10px] font-bold text-rose-700">Attention</div>' +
-                    '<div class="text-sm font-extrabold text-rose-900 mt-0.5">' + lowCount + '</div>' +
+                    '<div class="p-2 rounded-xl bg-rose-50 border border-rose-200 text-center">' +
+                    '<div class="text-sm font-extrabold text-rose-700">' + lowCnt + '</div>' +
+                    '<div class="text-[10px] font-bold text-rose-600">Attention</div>' +
                     '</div>';
             }
 
-            // Analytical Tool 2B: Full-Width Parameter Performance Bullet Meters
-            var scorePills = document.getElementById('parameterScorePills');
-            if (scorePills) {
-                scorePills.innerHTML = appState.parameters.map(function (p) {
-                    var score = 0;
-                    if (ptmFeedbacks.length > 0) {
-                        var sum = ptmFeedbacks.reduce(function (acc, f) {
-                            return acc + Number((f.ratings && f.ratings[p.id]) || 0);
-                        }, 0);
-                        score = Number((sum / ptmFeedbacks.length).toFixed(2));
-                    }
-                    var pct = Math.min(100, Math.round((score / 5) * 100));
-                    var barGradient = score >= 4
-                        ? 'from-emerald-500 to-teal-500'
-                        : (score >= 3 ? 'from-amber-400 to-amber-500' : 'from-rose-500 to-pink-500');
-                    var pillTone = score >= 4
-                        ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
-                        : (score >= 3 ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-rose-700 bg-rose-50 border-rose-200');
+            var pillsWrap = document.getElementById('parameterScorePills');
+            if (pillsWrap) {
+                pillsWrap.innerHTML = appState.parameters.map(function (param) {
+                    var sum = 0;
+                    var count = 0;
+                    ptmFeedbacks.forEach(function (f) {
+                        if (f.ratings && f.ratings[param.id] !== undefined) {
+                            sum += Number(f.ratings[param.id]);
+                            count++;
+                        }
+                    });
+                    var avg = count > 0 ? (sum / count) : 0;
+                    var pct = Math.round((avg / 5) * 100);
+                    var barColor = avg >= 4.0 ? 'bg-emerald-500' : (avg >= 3.0 ? 'bg-amber-500' : 'bg-rose-500');
+                    var badgeCls = avg >= 4.0 ? 'badge-active' : (avg >= 3.0 ? 'badge-upcoming' : 'badge-attention');
 
-                    return '<div class="rounded-xl bg-[#faf7f6] border border-[#ede6e3] p-3 space-y-2">' +
+                    return '<div class="space-y-1.5">' +
                         '<div class="flex items-center justify-between gap-2">' +
-                        '<span class="text-xs font-bold text-slate-800 leading-snug">' + esc(p.title) + '</span>' +
-                        '<span class="px-2 py-0.5 rounded-full border text-[11px] font-extrabold shrink-0 ' + pillTone + '">' + score.toFixed(1) + ' / 5 (' + pct + '%)</span>' +
+                        '<span class="text-xs font-bold text-slate-700">' + esc(param.title) + '</span>' +
+                        '<span class="badge ' + badgeCls + '">' + avg.toFixed(1) + ' / 5.0</span>' +
                         '</div>' +
-                        '<div class="relative h-2.5 w-full rounded-full bg-[#e9e3e0] overflow-hidden">' +
-                        '<div class="h-full rounded-full bg-gradient-to-r ' + barGradient + ' transition-all duration-500" style="width: ' + pct + '%"></div>' +
-                        '<div class="absolute top-0 bottom-0 left-[80%] w-0.5 bg-slate-900/20" title="80% Target Benchmark (4.0/5)"></div>' +
+                        '<div class="relative h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">' +
+                        '<div class="h-full rounded-full transition-all ' + barColor + '" style="width:' + pct + '%"></div>' +
+                        '<div class="absolute top-0 bottom-0 w-0.5 bg-slate-400/70" style="left:80%" title="80% Benchmark"></div>' +
                         '</div>' +
                         '</div>';
                 }).join('');
             }
         }
 
-        function inspectClassFromHeatmap(classId) {
+        function jumpToClassFollowUp(classId) {
             var fuClassEl = document.getElementById('fuClassFilter');
             if (fuClassEl) {
                 fuClassEl.value = classId;
                 renderFollowUpTable();
                 fuClassEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                showToast('Showing follow-up reminders for ' + getClassNameById(classId));
             }
+        }
+
+        function selectDashActivePtm(ptmId) {
+            var dashPtmSel = document.getElementById('dashReportPtmSelect');
+            if (dashPtmSel) dashPtmSel.value = ptmId;
+            onDashboardPtmSelect(ptmId);
         }
 
         function renderFollowUpTable() {
             var tbody = document.getElementById('followUpTableBody');
-            var badge = document.getElementById('followUpCountBadge');
+            var countBadge = document.getElementById('followUpCountBadge');
             if (!tbody) return;
 
-            var sessionPtms = getSessionPtms();
-            var selectedPtm = selectedDashPtmId ? sessionPtms.find(function (p) { return p.id === selectedDashPtmId; }) : null;
-            if (!selectedPtm) return;
+            var selectedPtm = selectedDashPtmId ? getPtmById(selectedDashPtmId) : null;
+            if (!selectedPtm) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 py-8 text-xs font-semibold">Select a PTM above to view parent follow-up reminders.</td></tr>';
+                if (countBadge) countBadge.textContent = '0 Reminders';
+                return;
+            }
 
-            var isPtmActive = selectedPtm.status === 'Active';
             var classFilter = document.getElementById('fuClassFilter') ? document.getElementById('fuClassFilter').value : '';
+            if (!classFilter) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 py-8 text-xs font-semibold">Please select a class from "Filter by Class" above to view parent follow-up reminders.</td></tr>';
+                if (countBadge) countBadge.textContent = 'Select a Class';
+                return;
+            }
+
             var typeFilter = document.getElementById('fuTypeFilter').value || 'all';
             var teacherFilter = document.getElementById('fuTeacherFilter').value || 'all';
             var query = (document.getElementById('fuSearchInput').value || '').toLowerCase().trim();
 
-            // By default "-- Select a Class --" is chosen; prompt user until a class (or All Classes) is selected
-            if (!classFilter) {
-                if (badge) badge.textContent = 'Select a Class';
-                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 py-8 text-xs sm:text-sm font-medium">Please select a class from the <strong>Filter by Class</strong> dropdown above to view parent follow-up &amp; attention reminders.</td></tr>';
-                return;
-            }
-
-            var ptmFeedbacks = appState.feedbacks.filter(function (f) {
-                return f.session === appState.currentSession && f.ptmId === selectedPtm.id;
-            });
-
-            var ptmDuties = appState.duties.filter(function (d) {
-                return d.session === appState.currentSession && d.ptmId === selectedPtm.id;
+            var ptmFeedbackMap = {};
+            appState.feedbacks.forEach(function (f) {
+                if (f.session === appState.currentSession && f.ptmId === selectedPtm.id) {
+                    ptmFeedbackMap[f.studentId] = f;
+                }
             });
 
             var rows = [];
             appState.students.forEach(function (stu) {
                 if (classFilter !== 'all' && stu.classId !== classFilter) return;
 
-                var fb = ptmFeedbacks.find(function (f) { return f.studentId === stu.id; });
+                var fb = ptmFeedbackMap[stu.id] || null;
                 var isPending = !fb;
-                var isAttention = fb && Number(fb.avgRating || 0) < 3.5;
+                var isLowRating = fb && Number(fb.avgRating || 0) < 3.5;
 
-                if (!isPending && !isAttention) return;
+                if (!isPending && !isLowRating) return;
                 if (typeFilter === 'pending' && !isPending) return;
-                if (typeFilter === 'attention' && !isAttention) return;
+                if (typeFilter === 'attention' && !isLowRating) return;
 
-                var clsObj = appState.classes.find(function (c) { return c.id === stu.classId; });
-                var dutyObj = ptmDuties.find(function (d) { return d.classId === stu.classId; });
-                var assignedTeacherId = (fb && fb.teacherId) || (dutyObj && dutyObj.teacherId) || (clsObj && clsObj.teacherId) || '';
+                var duty = appState.duties.find(function (d) {
+                    return d.session === appState.currentSession && d.ptmId === selectedPtm.id && d.classId === stu.classId;
+                });
+                var cls = appState.classes.find(function (c) { return c.id === stu.classId; });
+                var assignedTeacherId = (fb && fb.teacherId) || (duty && duty.teacherId) || (cls && cls.teacherId) || '';
 
                 if (teacherFilter !== 'all' && assignedTeacherId !== teacherFilter) return;
 
@@ -2296,66 +2361,70 @@
                 }
 
                 rows.push({
-                    student: stu,
-                    className: clsObj ? clsObj.name : 'Unknown',
-                    teacherName: getTeacherNameById(assignedTeacherId),
-                    teacherId: assignedTeacherId,
+                    stu: stu,
+                    fb: fb,
                     isPending: isPending,
-                    fb: fb
+                    teacherName: getTeacherNameById(assignedTeacherId)
                 });
             });
 
-            if (badge) {
-                badge.textContent = rows.length + (rows.length === 1 ? ' Reminder' : ' Reminders');
+            if (countBadge) {
+                countBadge.textContent = rows.length + (rows.length === 1 ? ' Reminder' : ' Reminders');
             }
 
             if (rows.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 py-8 text-xs sm:text-sm font-medium">No pending visits or attention reminders match the selected filters.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-emerald-700 py-8 text-xs font-semibold">All parents in this filter are attended with strong satisfaction scores!</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = rows.map(function (r) {
-                var statusHtml = r.isPending
+            var canRecord = selectedPtm.status === 'Active';
+            tbody.innerHTML = rows.map(function (item) {
+                var statusHtml = item.isPending
                     ? '<span class="badge badge-pending">Pending Visit</span>'
-                    : '<span class="badge badge-attention">Rating: ' + Number(r.fb.avgRating).toFixed(1) + ' / 5</span>';
+                    : '<span class="badge badge-attention">Rating: ' + Number(item.fb.avgRating).toFixed(1) + ' / 5</span>';
 
-                // Record Feedback button ONLY appears when the selected PTM is Active
-                var actionHtml = '';
-                if (isPtmActive) {
-                    actionHtml = '<button type="button" onclick="openFeedbackForStudent(\'' + esc(selectedPtm.id) + '\', \'' + esc(r.student.classId) + '\', \'' + esc(r.student.id) + '\', \'' + esc(r.teacherId) + '\')" class="btn-primary py-2 px-3.5 text-xs rounded-xl">Record Feedback</button>';
-                } else {
-                    var lockedLabel = selectedPtm.status === 'Completed' ? 'PTM Completed' : 'PTM Upcoming';
-                    var lockedCls = selectedPtm.status === 'Completed' ? 'badge-completed' : 'badge-upcoming';
-                    actionHtml = '<span class="badge ' + lockedCls + '">' + lockedLabel + '</span>';
-                }
+                var actionHtml = canRecord
+                    ? '<button type="button" onclick="quickRecordFeedback(\'' + esc(item.stu.id) + '\')" class="btn-primary py-2 px-3 text-xs">Record Feedback</button>'
+                    : '<span class="badge ' + (selectedPtm.status === 'Completed' ? 'badge-completed' : 'badge-upcoming') + '">PTM ' + esc(selectedPtm.status) + '</span>';
 
                 return '<tr>' +
-                    '<td><div class="font-bold text-slate-900">' + esc(r.student.name) + '</div><div class="text-xs text-slate-500">' + esc(r.className) + ' &bull; Roll #' + esc(r.student.roll) + '</div></td>' +
-                    '<td><div class="font-semibold text-slate-800">' + esc(r.student.parent) + '</div><div class="text-xs text-slate-500">' + esc(r.student.phone) + '</div></td>' +
-                    '<td class="text-slate-600 font-medium">' + esc(r.teacherName) + '</td>' +
+                    '<td><div class="font-bold text-slate-900">' + esc(item.stu.name) + '</div><div class="text-xs text-slate-500">' + esc(getClassNameById(item.stu.classId)) + ' &bull; Roll #' + esc(item.stu.roll) + '</div></td>' +
+                    '<td><div class="font-semibold text-slate-800">' + esc(item.stu.parent) + '</div><div class="text-xs text-slate-500">' + esc(item.stu.phone) + '</div></td>' +
+                    '<td class="text-slate-600 font-medium">' + esc(item.teacherName) + '</td>' +
                     '<td>' + statusHtml + '</td>' +
                     '<td>' + actionHtml + '</td>' +
                     '</tr>';
             }).join('');
         }
 
-        function openFeedbackForStudent(ptmId, classId, studentId, teacherId) {
-            var ptm = getPtmById(ptmId);
-            if (!ptm || ptm.status !== 'Active') {
-                showToast('Feedback can only be recorded for an Active PTM.', true);
+        function quickRecordFeedback(studentId) {
+            var activePtms = getActiveSessionPtms();
+            if (activePtms.length === 0) {
+                showToast('Please activate today\'s PTM first to record feedback.', true);
                 return;
             }
+            var stu = getStudentById(studentId);
+            if (!stu) return;
+
+            // Preserve the exact Active PTM currently being viewed on the Dashboard
+            var targetPtmId = selectedDashPtmId;
+
             switchSection('feedbackFormSection');
-            var fbPtmEl = document.getElementById('fbPtmSelect');
-            var fbClassEl = document.getElementById('fbClassSelect');
-            if (fbPtmEl) fbPtmEl.value = ptmId;
-            if (fbClassEl) fbClassEl.value = classId;
-            onFbClassChange();
-            var fbStuEl = document.getElementById('fbStudentSelect');
-            if (fbStuEl) fbStuEl.value = studentId;
-            onFbStudentChange();
-            var fbTeacherEl = document.getElementById('fbTeacherSelect');
-            if (fbTeacherEl && teacherId) fbTeacherEl.value = teacherId;
+            var fbPtmSel = document.getElementById('fbPtmSelect');
+            if (fbPtmSel && targetPtmId && activePtms.some(function (p) { return p.id === targetPtmId; })) {
+                fbPtmSel.value = targetPtmId;
+            }
+            var classSel = document.getElementById('fbClassSelect');
+            if (classSel) {
+                classSel.value = stu.classId;
+                onFbClassChange();
+            }
+            var stuSel = document.getElementById('fbStudentSelect');
+            if (stuSel) {
+                stuSel.value = stu.id;
+                onFbStudentChange();
+            }
+            showToast('Loaded ' + stu.name + ' in Parent Feedback Form.');
         }
 
         // ==================== SCHEDULE A PTM ====================
@@ -2363,7 +2432,7 @@
             var dateInput = document.getElementById('ptmDateInput');
             if (!dateInput) return;
             var today = getTodayStr();
-            dateInput.min = today;
+            dateInput.setAttribute('min', today);
             if (!dateInput.value) {
                 dateInput.value = today;
             }
@@ -2381,48 +2450,54 @@
 
             if (chosen && chosen < today) {
                 if (warnBox) warnBox.classList.remove('hidden');
-                showToast('Past date selected! Please change the date to today or a future date.', true);
-                statusInput.innerHTML = '<option value="Upcoming">Upcoming</option>';
+                statusInput.value = 'Upcoming';
+                showToast('Past dates cannot be selected. Please change the date to today or a future date.', true);
                 return;
             }
 
             if (warnBox) warnBox.classList.add('hidden');
-            if (chosen === today) {
-                statusInput.innerHTML = '<option value="Active">Active (Today\'s PTM)</option><option value="Upcoming">Upcoming</option>';
-            } else {
+            if (chosen > today) {
                 statusInput.innerHTML = '<option value="Upcoming">Upcoming</option>';
+                statusInput.value = 'Upcoming';
+            } else {
+                var hasActiveToday = getActiveSessionPtms().length > 0;
+                statusInput.innerHTML = '<option value="Upcoming">Upcoming</option><option value="Active">Active (Today\'s Date)</option>';
+                if (hasActiveToday) {
+                    statusInput.value = 'Active';
+                }
             }
         }
 
         function handleCreatePtm(e) {
             e.preventDefault();
-            var title = document.getElementById('ptmTitleInput').value.trim();
+            var title = (document.getElementById('ptmTitleInput').value || '').trim();
             var date = document.getElementById('ptmDateInput').value;
-            var time = document.getElementById('ptmTimeInput').value.trim();
+            var time = (document.getElementById('ptmTimeInput').value || '').trim();
             var status = document.getElementById('ptmStatusInput').value;
             var today = getTodayStr();
 
             if (!title || !date || !time) return;
 
-            // Block scheduling on past dates
             if (date < today) {
                 var warnBox = document.getElementById('pastDateWarningBox');
                 if (warnBox) warnBox.classList.remove('hidden');
-                showToast('Cannot schedule PTM on a past date. Please change the date.', true);
+                showToast('Past dates cannot be scheduled. Please change the date to today or a future date.', true);
                 return;
             }
 
-            // Only today's PTM can be Active
             if (status === 'Active' && date !== today) {
-                status = 'Upcoming';
-                showToast('Only a PTM scheduled for today can be Active. Saved as Upcoming.');
+                showToast('Only a PTM scheduled for today\'s date can be set to Active.', true);
+                return;
             }
 
-            // Enforce single Active PTM per session
-            if (status === 'Active') {
+            // If a PTM on today's date is already Active or this new today's PTM is set to Active,
+            // keep all same-date non-completed PTMs Active together simultaneously.
+            var hasExistingActiveToday = date === today && getActiveSessionPtms().length > 0;
+            if (status === 'Active' || hasExistingActiveToday) {
+                status = 'Active';
                 appState.ptms.forEach(function (p) {
-                    if (p.session === appState.currentSession && p.status === 'Active') {
-                        p.status = p.date < today ? 'Completed' : 'Upcoming';
+                    if (p.session === appState.currentSession && p.date === today && p.status === 'Upcoming') {
+                        p.status = 'Active';
                     }
                 });
             }
@@ -2439,49 +2514,47 @@
             saveState();
             document.getElementById('ptmTitleInput').value = '';
             refreshEntireUI();
-            showToast('PTM "' + title + '" scheduled successfully!');
+            var totalActiveToday = getActiveSessionPtms().length;
+            if (status === 'Active' && totalActiveToday > 1) {
+                showToast('PTM "' + title + '" scheduled. All ' + totalActiveToday + ' PTMs for today are Active together.');
+            } else {
+                showToast('PTM "' + title + '" scheduled successfully.');
+            }
         }
 
         function renderPtmEventsTable() {
             var tbody = document.getElementById('ptmEventsTableBody');
             if (!tbody) return;
 
-            var today = getTodayStr();
             var ptms = getSessionPtms().slice().sort(function (a, b) {
-                return a.date < b.date ? 1 : -1;
+                return b.date.localeCompare(a.date);
             });
 
             if (ptms.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 py-8 text-xs">No PTMs scheduled for session ' + esc(appState.currentSession) + '.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 py-8 text-xs">No PTMs scheduled in this academic session yet.</td></tr>';
                 return;
             }
 
+            var today = getTodayStr();
             tbody.innerHTML = ptms.map(function (p) {
                 var isPast = p.date < today;
                 var isToday = p.date === today;
-
                 var statusControlHtml = '';
+
                 if (isPast) {
-                    statusControlHtml = '<span class="text-xs font-semibold text-slate-400">Completed (Locked)</span>';
-                } else if (isToday) {
-                    statusControlHtml =
-                        '<select onchange="updatePtmStatus(\'' + esc(p.id) + '\', this.value)" class="form-input py-1.5 text-xs">' +
-                        '<option value="Active"' + (p.status === 'Active' ? ' selected' : '') + '>Active</option>' +
-                        '<option value="Upcoming"' + (p.status === 'Upcoming' ? ' selected' : '') + '>Upcoming</option>' +
-                        '<option value="Completed"' + (p.status === 'Completed' ? ' selected' : '') + '>Completed</option>' +
-                        '</select>';
+                    statusControlHtml = '<span class="text-xs font-bold text-slate-400">Completed (Locked)</span>';
                 } else {
-                    statusControlHtml =
-                        '<select onchange="updatePtmStatus(\'' + esc(p.id) + '\', this.value)" class="form-input py-1.5 text-xs">' +
-                        '<option value="Upcoming"' + (p.status === 'Upcoming' ? ' selected' : '') + '>Upcoming</option>' +
-                        '<option value="Completed"' + (p.status === 'Completed' ? ' selected' : '') + '>Completed</option>' +
-                        '</select>' +
-                        '<div class="text-[10px] text-slate-400 mt-1">Activates on ' + esc(p.date) + '</div>';
+                    var options = '<option value="Upcoming"' + (p.status === 'Upcoming' ? ' selected' : '') + '>Upcoming</option>';
+                    if (isToday) {
+                        options += '<option value="Active"' + (p.status === 'Active' ? ' selected' : '') + '>Active</option>';
+                    }
+                    options += '<option value="Completed"' + (p.status === 'Completed' ? ' selected' : '') + '>Completed</option>';
+                    statusControlHtml = '<select onchange="changePtmStatus(\'' + esc(p.id) + '\', this.value)" class="form-input py-1.5 px-2.5 text-xs w-36">' + options + '</select>';
                 }
 
                 return '<tr>' +
                     '<td class="font-bold text-slate-900">' + esc(p.title) + '</td>' +
-                    '<td><div class="font-semibold text-slate-800">' + esc(p.date) + '</div><div class="text-xs text-slate-500">' + esc(p.time) + '</div></td>' +
+                    '<td><div class="font-semibold text-slate-700">' + esc(p.date) + '</div><div class="text-xs text-slate-500">' + esc(p.time) + '</div></td>' +
                     '<td><span class="badge ' + getBadgeClassForStatus(p.status) + '">' + esc(p.status) + '</span></td>' +
                     '<td>' + statusControlHtml + '</td>' +
                     '<td><button type="button" onclick="confirmDeletePtm(\'' + esc(p.id) + '\')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button></td>' +
@@ -2489,50 +2562,60 @@
             }).join('');
         }
 
-        function updatePtmStatus(ptmId, newStatus) {
+        function changePtmStatus(ptmId, newStatus) {
             var ptm = getPtmById(ptmId);
             if (!ptm) return;
             var today = getTodayStr();
 
             if (ptm.date < today) {
-                ptm.status = 'Completed';
-                saveState();
-                refreshEntireUI();
-                showToast('Past-date PTMs remain permanently Completed.', true);
+                showToast('Past-date PTMs are locked as Completed.', true);
+                renderPtmEventsTable();
                 return;
             }
 
             if (newStatus === 'Active' && ptm.date !== today) {
-                showToast('Only a PTM scheduled for today (' + today + ') can be set to Active.', true);
-                refreshEntireUI();
+                showToast('Only a PTM scheduled for today\'s date can be activated.', true);
+                renderPtmEventsTable();
                 return;
             }
 
-            if (newStatus === 'Active') {
+            ptm.status = newStatus;
+
+            // Activate all same-date (today) non-completed PTMs together without deactivating existing Active PTMs
+            var activatedCount = 1;
+            if (newStatus === 'Active' && ptm.date === today) {
                 appState.ptms.forEach(function (other) {
-                    if (other.id !== ptm.id && other.session === ptm.session && other.status === 'Active') {
-                        other.status = other.date < today ? 'Completed' : 'Upcoming';
+                    if (other.session === ptm.session && other.id !== ptm.id && other.date === today) {
+                        if (other.status === 'Upcoming') {
+                            other.status = 'Active';
+                            activatedCount++;
+                        } else if (other.status === 'Active') {
+                            activatedCount++;
+                        }
                     }
                 });
             }
 
-            ptm.status = newStatus;
             saveState();
             refreshEntireUI();
-            showToast('PTM "' + ptm.title + '" status updated to ' + newStatus + '.');
+            if (newStatus === 'Active' && activatedCount > 1) {
+                showToast('All ' + activatedCount + ' PTMs scheduled for today (' + today + ') are now Active together.');
+            } else {
+                showToast('Updated "' + ptm.title + '" status to ' + newStatus + '.');
+            }
         }
 
         function confirmDeletePtm(ptmId) {
             var ptm = getPtmById(ptmId);
             if (!ptm) return;
-            openConfirmModal('Delete PTM "' + ptm.title + '"? Associated duties and feedback records will also be removed.', function () {
+            openConfirmModal('Delete PTM "' + ptm.title + '" and its associated duty & feedback records?', function () {
                 appState.ptms = appState.ptms.filter(function (p) { return p.id !== ptmId; });
                 appState.duties = appState.duties.filter(function (d) { return d.ptmId !== ptmId; });
                 appState.feedbacks = appState.feedbacks.filter(function (f) { return f.ptmId !== ptmId; });
                 if (selectedDashPtmId === ptmId) selectedDashPtmId = '';
                 saveState();
                 refreshEntireUI();
-                showToast('PTM deleted.');
+                showToast('PTM event deleted.');
             });
         }
 
@@ -2540,16 +2623,19 @@
         function saveDutyRoster(e) {
             e.preventDefault();
             var ptmId = document.getElementById('dutyPtmSelect').value;
-            var classId = document.getElementById('dutyClassSelect').value;
-            var teacherId = document.getElementById('dutyTeacherSelect').value;
-            var room = document.getElementById('dutyRoomInput').value.trim();
-
             var ptm = getPtmById(ptmId);
-            if (!ptm || ptm.status !== 'Active') {
-                showToast('Please activate a PTM first before assigning staff duty.', true);
+            if (!ptm || (ptm.status !== 'Active' && ptm.status !== 'Upcoming')) {
+                showToast('Please select an Active or Upcoming PTM before assigning staff duty.', true);
                 return;
             }
-            if (!classId || !teacherId || !room) return;
+
+            var classId = document.getElementById('dutyClassSelect').value;
+            var teacherId = document.getElementById('dutyTeacherSelect').value;
+            var room = (document.getElementById('dutyRoomInput').value || '').trim();
+            if (!classId || !teacherId || !room) {
+                showToast('Please fill all required duty assignment fields.', true);
+                return;
+            }
 
             var existing = appState.duties.find(function (d) {
                 return d.session === appState.currentSession && d.ptmId === ptmId && d.classId === classId;
@@ -2571,157 +2657,180 @@
 
             saveState();
             document.getElementById('dutyRoomInput').value = '';
-            renderDutyRosterTable();
-            showToast('Staff duty saved for ' + getClassNameById(classId) + '.');
+            refreshEntireUI();
+            showToast('Staff duty assigned for ' + getClassNameById(classId) + '.');
         }
 
         function renderDutyRosterTable() {
             var tbody = document.getElementById('dutyRosterTableBody');
             if (!tbody) return;
 
-            var activePtms = getActiveSessionPtms();
-            if (activePtms.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-rose-600 py-8 text-xs font-semibold">No PTM is currently Active. Please activate today\'s PTM in Schedule a PTM first.</td></tr>';
+            var ptmId = document.getElementById('dutyPtmSelect') ? document.getElementById('dutyPtmSelect').value : '';
+            var ptm = getPtmById(ptmId);
+            if (!ptm || (ptm.status !== 'Active' && ptm.status !== 'Upcoming')) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-slate-500 py-8 text-xs font-semibold">No Active or Upcoming PTM selected.</td></tr>';
                 return;
             }
 
-            var ptmId = document.getElementById('dutyPtmSelect').value || activePtms[0].id;
-            var filterCls = document.getElementById('dutyFilterClass').value || 'all';
-
-            var duties = appState.duties.filter(function (d) {
+            var clsFilter = document.getElementById('dutyFilterClass') ? document.getElementById('dutyFilterClass').value : 'all';
+            var list = appState.duties.filter(function (d) {
                 if (d.session !== appState.currentSession || d.ptmId !== ptmId) return false;
-                if (filterCls !== 'all' && d.classId !== filterCls) return false;
+                if (clsFilter && clsFilter !== 'all' && d.classId !== clsFilter) return false;
                 return true;
             });
 
-            if (duties.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-slate-500 py-8 text-xs">No staff duty assigned yet for this Active PTM.</td></tr>';
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-slate-500 py-8 text-xs">No staff duties assigned yet for this PTM.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = duties.map(function (d) {
+            tbody.innerHTML = list.map(function (d) {
                 return '<tr>' +
                     '<td class="font-bold text-slate-900">' + esc(getClassNameById(d.classId)) + '</td>' +
-                    '<td class="font-medium text-slate-700">' + esc(getTeacherNameById(d.teacherId)) + '</td>' +
+                    '<td class="font-semibold text-slate-700">' + esc(getTeacherNameById(d.teacherId)) + '</td>' +
                     '<td class="text-slate-600">' + esc(d.room) + '</td>' +
-                    '<td><button type="button" onclick="deleteDuty(\'' + esc(d.id) + '\')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>' +
+                    '<td><button type="button" onclick="deleteDutyEntry(\'' + esc(d.id) + '\')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>' +
                     '</tr>';
             }).join('');
         }
 
-        function deleteDuty(dutyId) {
-            appState.duties = appState.duties.filter(function (d) { return d.id !== dutyId; });
-            saveState();
-            renderDutyRosterTable();
-            showToast('Duty assignment removed.');
+        function deleteDutyEntry(dutyId) {
+            openConfirmModal('Remove this staff duty assignment?', function () {
+                appState.duties = appState.duties.filter(function (d) { return d.id !== dutyId; });
+                saveState();
+                refreshEntireUI();
+                showToast('Staff duty removed.');
+            });
         }
 
         function resetDutyFilters() {
-            var el = document.getElementById('dutyFilterClass');
-            if (el) el.value = 'all';
+            var filterEl = document.getElementById('dutyFilterClass');
+            if (filterEl) filterEl.value = 'all';
             renderDutyRosterTable();
         }
 
         function openDutyPreviewModal() {
-            var activePtms = getActiveSessionPtms();
-            if (activePtms.length === 0) {
-                showToast('Please activate a PTM first to preview the staff duty chart.', true);
+            var ptmId = document.getElementById('dutyPtmSelect') ? document.getElementById('dutyPtmSelect').value : '';
+            var ptm = getPtmById(ptmId);
+            if (!ptm || (ptm.status !== 'Active' && ptm.status !== 'Upcoming')) {
+                showToast('Please select an Active or Upcoming PTM first.', true);
                 return;
             }
-            var ptmId = document.getElementById('dutyPtmSelect').value || activePtms[0].id;
-            var ptm = getPtmById(ptmId);
-            var duties = appState.duties.filter(function (d) {
+
+            var list = appState.duties.filter(function (d) {
                 return d.session === appState.currentSession && d.ptmId === ptmId;
             });
 
-            document.getElementById('dutyPreviewSubtitle').textContent = (ptm ? ptm.title + ' • ' + ptm.date + ' (' + ptm.time + ')' : '') + ' | Session: ' + appState.currentSession;
-            var bodyEl = document.getElementById('dutyPreviewBody');
+            var subEl = document.getElementById('dutyPreviewSubtitle');
+            if (subEl) subEl.textContent = ptm.title + ' (' + ptm.date + ' • ' + ptm.time + ') [' + ptm.status + ']';
 
-            if (duties.length === 0) {
-                bodyEl.innerHTML = '<div class="text-center text-slate-500 py-8 text-sm">No duties assigned for this PTM yet.</div>';
-            } else {
-                bodyEl.innerHTML = '<div class="table-wrap border border-slate-200 rounded-xl"><table class="clean-table"><thead><tr><th>Class</th><th>Teacher</th><th>Room / Counter</th></tr></thead><tbody>' +
-                    duties.map(function (d) {
-                        return '<tr><td class="font-bold">' + esc(getClassNameById(d.classId)) + '</td><td>' + esc(getTeacherNameById(d.teacherId)) + '</td><td>' + esc(d.room) + '</td></tr>';
-                    }).join('') + '</tbody></table></div>';
+            var bodyEl = document.getElementById('dutyPreviewBody');
+            if (bodyEl) {
+                if (list.length === 0) {
+                    bodyEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-500">No staff duties have been assigned for this PTM yet.</div>';
+                } else {
+                    bodyEl.innerHTML = '<div class="table-wrap border border-slate-200 rounded-xl"><table class="clean-table"><thead><tr><th>#</th><th>Class &amp; Section</th><th>Assigned Teacher</th><th>Room / Duty Location</th></tr></thead><tbody>' +
+                        list.map(function (d, idx) {
+                            return '<tr><td class="font-semibold text-slate-500">' + (idx + 1) + '</td>' +
+                                '<td class="font-bold text-slate-900">' + esc(getClassNameById(d.classId)) + '</td>' +
+                                '<td class="font-semibold text-slate-700">' + esc(getTeacherNameById(d.teacherId)) + '</td>' +
+                                '<td class="text-slate-600">' + esc(d.room) + '</td></tr>';
+                        }).join('') +
+                        '</tbody></table></div>';
+                }
             }
 
             var modal = document.getElementById('dutyPreviewModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function downloadDutyChartPDF() {
-            var activePtms = getActiveSessionPtms();
-            if (activePtms.length === 0) {
-                showToast('Please activate a PTM first to download the duty chart PDF.', true);
-                return;
-            }
-            if (!window.jspdf || !window.jspdf.jsPDF) {
-                showToast('PDF library is still loading. Please try again in a moment.', true);
-                return;
-            }
-            var ptmId = document.getElementById('dutyPtmSelect').value || activePtms[0].id;
+            var ptmId = document.getElementById('dutyPtmSelect') ? document.getElementById('dutyPtmSelect').value : '';
             var ptm = getPtmById(ptmId);
-            var duties = appState.duties.filter(function (d) {
+            if (!ptm || (ptm.status !== 'Active' && ptm.status !== 'Upcoming')) {
+                showToast('Please select an Active or Upcoming PTM first.', true);
+                return;
+            }
+
+            var list = appState.duties.filter(function (d) {
                 return d.session === appState.currentSession && d.ptmId === ptmId;
             });
 
-            var doc = new window.jspdf.jsPDF();
-            doc.setFontSize(15);
-            doc.text('JDIS - PTM Staff Duty Roster', 14, 18);
-            doc.setFontSize(10);
-            doc.text('Session: ' + appState.currentSession + ' | PTM: ' + (ptm ? ptm.title + ' (' + ptm.date + ')' : ''), 14, 25);
+            if (list.length === 0) {
+                showToast('No staff duty records available to export for this PTM.', true);
+                return;
+            }
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('PDF library is still loading. Please try again.', true);
+                return;
+            }
 
-            var rows = duties.map(function (d, i) {
-                return [i + 1, getClassNameById(d.classId), getTeacherNameById(d.teacherId), d.room];
+            var doc = new window.jspdf.jsPDF();
+            doc.setFontSize(14);
+            doc.text('JDIS PTM Staff Duty Chart', 14, 18);
+            doc.setFontSize(10);
+            doc.text('Session: ' + appState.currentSession + ' | PTM: ' + ptm.title + ' (' + ptm.date + ')', 14, 25);
+
+            var rows = list.map(function (d, idx) {
+                return [
+                    idx + 1,
+                    getClassNameById(d.classId),
+                    getTeacherNameById(d.teacherId),
+                    d.room
+                ];
             });
 
             doc.autoTable({
                 startY: 32,
                 head: [['#', 'Class & Section', 'Assigned Teacher', 'Room / Duty Location']],
                 body: rows,
-                headStyles: { fillColor: [108, 71, 255] }
+                headStyles: { fillColor: [108, 79, 246] },
+                styles: { fontSize: 9 }
             });
-            doc.save('JDIS_PTM_Staff_Duty_' + (ptm ? ptm.date : 'Chart') + '.pdf');
-            showToast('Staff Duty PDF downloaded.');
+            doc.save('JDIS_Staff_Duty_Chart_' + ptm.date + '.pdf');
+            showToast('Staff Duty Chart PDF downloaded.');
         }
 
         // ==================== PARENT FEEDBACK FORM ====================
         function onFbClassChange() {
-            var classId = document.getElementById('fbClassSelect') ? document.getElementById('fbClassSelect').value : '';
+            var classSel = document.getElementById('fbClassSelect');
             var stuSel = document.getElementById('fbStudentSelect');
-            if (!stuSel) return;
+            var teacherSel = document.getElementById('fbTeacherSelect');
+            var ptmSel = document.getElementById('fbPtmSelect');
+            if (!classSel || !stuSel) return;
 
-            var students = appState.students.filter(function (s) { return s.classId === classId; });
-            if (students.length === 0) {
-                stuSel.innerHTML = '<option value="">No students in this class</option>';
-                document.getElementById('fbRollInput').value = '';
-                document.getElementById('fbParentInput').value = '';
-                return;
+            var classId = classSel.value;
+            var prevStuId = stuSel.value;
+            var stuList = appState.students.filter(function (s) { return s.classId === classId; });
+
+            if (stuList.length === 0) {
+                stuSel.innerHTML = '<option value="">No Students in Class</option>';
+            } else {
+                stuSel.innerHTML = stuList.map(function (s) {
+                    return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (Roll #' + esc(s.roll) + ')</option>';
+                }).join('');
+                if (prevStuId && stuList.some(function (s) { return s.id === prevStuId; })) {
+                    stuSel.value = prevStuId;
+                }
             }
 
-            var prevStu = stuSel.value;
-            stuSel.innerHTML = students.map(function (s) {
-                return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (Roll #' + esc(s.roll) + ')</option>';
-            }).join('');
-
-            if (prevStu && students.some(function (s) { return s.id === prevStu; })) {
-                stuSel.value = prevStu;
+            // Auto-select interacting teacher from the selected Active PTM's duty roster or class teacher
+            if (teacherSel && classId) {
+                var ptmId = ptmSel ? ptmSel.value : '';
+                var duty = appState.duties.find(function (d) {
+                    return d.session === appState.currentSession && d.ptmId === ptmId && d.classId === classId;
+                });
+                var cls = appState.classes.find(function (c) { return c.id === classId; });
+                var targetTeacherId = (duty && duty.teacherId) || (cls && cls.teacherId) || '';
+                if (targetTeacherId && appState.teachers.some(function (t) { return t.id === targetTeacherId; })) {
+                    teacherSel.value = targetTeacherId;
+                }
             }
+
             onFbStudentChange();
-
-            // Auto-select duty teacher or class teacher if available
-            var activePtmId = document.getElementById('fbPtmSelect') ? document.getElementById('fbPtmSelect').value : '';
-            var duty = appState.duties.find(function (d) {
-                return d.session === appState.currentSession && d.ptmId === activePtmId && d.classId === classId;
-            });
-            var cls = appState.classes.find(function (c) { return c.id === classId; });
-            var defaultTeacher = (duty && duty.teacherId) || (cls && cls.teacherId) || '';
-            var fbTeacherEl = document.getElementById('fbTeacherSelect');
-            if (fbTeacherEl && defaultTeacher) {
-                fbTeacherEl.value = defaultTeacher;
-            }
         }
 
         function onFbStudentChange() {
@@ -3199,7 +3308,6 @@
             var clsFilter = document.getElementById('studentFilterClass').value || 'all';
             var query = (document.getElementById('studentSearchInput').value || '').toLowerCase().trim();
             var activePtms = getActiveSessionPtms();
-            var activePtmId = activePtms.length > 0 ? activePtms[0].id : '';
 
             var list = appState.students.filter(function (s) {
                 if (clsFilter !== 'all' && s.classId !== clsFilter) return false;
@@ -3217,13 +3325,23 @@
 
             tbody.innerHTML = list.map(function (s) {
                 var statusBadge = '<span class="badge badge-upcoming">No Active PTM</span>';
-                if (activePtmId) {
-                    var fb = appState.feedbacks.find(function (f) {
-                        return f.session === appState.currentSession && f.ptmId === activePtmId && f.studentId === s.id;
+                if (activePtms.length === 1) {
+                    var onlyPtm = activePtms[0];
+                    var fbSingle = appState.feedbacks.find(function (f) {
+                        return f.session === appState.currentSession && f.ptmId === onlyPtm.id && f.studentId === s.id;
                     });
-                    statusBadge = fb
-                        ? '<span class="badge badge-active">Visited (' + Number(fb.avgRating).toFixed(1) + '/5)</span>'
+                    statusBadge = fbSingle
+                        ? '<span class="badge badge-active">Visited (' + Number(fbSingle.avgRating).toFixed(1) + '/5)</span>'
                         : '<span class="badge badge-pending">Pending Visit</span>';
+                } else if (activePtms.length > 1) {
+                    statusBadge = '<div class="flex flex-col gap-1">' + activePtms.map(function (ap) {
+                        var fb = appState.feedbacks.find(function (f) {
+                            return f.session === appState.currentSession && f.ptmId === ap.id && f.studentId === s.id;
+                        });
+                        var cls = fb ? 'badge-active' : 'badge-pending';
+                        var txt = fb ? ('Visited (' + Number(fb.avgRating).toFixed(1) + '/5)') : 'Pending';
+                        return '<span class="badge ' + cls + '" title="' + esc(ap.title) + '">' + esc(ap.title) + ': ' + txt + '</span>';
+                    }).join('') + '</div>';
                 }
 
                 return '<tr>' +
